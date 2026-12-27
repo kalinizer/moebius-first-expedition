@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Moebius">
+  <rect width="32" height="32" rx="7" fill="#0E1218"/>
+  <path
+    d="M16 16.2c1.35-2.45 3.05-4.05 5.25-4.05 2.85 0 4.85 2.15 4.85 4.85S24.1 21.85 21.25 21.85c-2.2 0-3.9-1.6-5.25-4.05-1.35 2.45-3.05 4.05-5.25 4.05C7.9 21.85 5.9 19.7 5.9 17s2-4.85 4.85-4.85c2.2 0 3.9 1.6 5.25 4.05z"
+    fill="none"
+    stroke="#38BDF8"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="16" cy="16.1" r="1.55" fill="#FBBF24"/>
+</svg>

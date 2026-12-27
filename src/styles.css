@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0e1218;
+  --color-surface: #161c26;
+  --color-elevated: #1d2633;
+  --color-fg: #e8eef6;
+  --color-muted: #8b9bb0;
+  --color-cyan: #38bdf8;
+  --color-gold: #fbbf24;
+  --color-emerald: #34d399;
+  --color-crimson: #f43f5e;
+  --color-violet: #a78bfa;
+  --color-line: #2b3544;
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    line-height: 1.45;
+  }
+}
+
+@keyframes ecg {
+  0% { transform: scaleY(0.35); }
+  15% { transform: scaleY(1); }
+  30% { transform: scaleY(0.2); }
+  45% { transform: scaleY(0.7); }
+  100% { transform: scaleY(0.35); }
+}
+
+.ecg-bar {
+  transform-origin: center;
+  animation: ecg 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecg-bar { animation: none; }
+}
