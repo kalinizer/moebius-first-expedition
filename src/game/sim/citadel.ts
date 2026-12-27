@@ -7,6 +7,7 @@ import { rationCost } from "@/game/sim/economy";
 import { pullBanner } from "@/game/sim/gacha";
 import { treatOne } from "@/game/sim/injuries";
 import { lobbyBeat } from "@/game/sim/lobby";
+import { tryAdvanceClass } from "@/game/sim/classes";
 
 function clamp(n: number, a: number, b: number): number {
   return Math.max(a, Math.min(b, n));
@@ -92,8 +93,9 @@ export function advanceShift(state: GameSnapshot): GameSnapshot {
       if (next.terrace === 3) next.loyalty = clamp(next.loyalty + 2, 0, 100);
       if (next.terrace === 1) next.stress = clamp(next.stress + 1, 0, 100);
     }
+    const yard = state.facilities.find((entry) => entry.id === "yard")?.level ?? 1;
     if (next.station === "training") {
-      next.xp += 22 + Math.floor(next.strength / 4);
+      next.xp += (22 + Math.floor(next.strength / 4)) * yard;
       next.skills = bumpTopSkill(next.skills);
     } else if (next.station === "smithy") {
       next.weaponDurability = clamp(next.weaponDurability + 20, 0, 100);
@@ -107,7 +109,7 @@ export function advanceShift(state: GameSnapshot): GameSnapshot {
     } else if (next.station === "tactics") {
       next.composure = clamp(next.composure + 2, 0, 100);
     }
-    return bumpLevel(next);
+    return tryAdvanceClass(bumpLevel(next));
   });
 
   let next: GameSnapshot = {

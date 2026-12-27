@@ -13,6 +13,7 @@ export function TelemetryBar() {
   const renown = useGame((state) => state.renown);
   const housingCap = useGame((state) => state.housingCap);
   const living = useGame((state) => state.heroes.filter((hero) => hero.alive).length);
+  const highest = useGame((state) => state.highestFloor);
   const stress = useGame((state) => state.lobbyStress);
 
   return (
@@ -27,6 +28,7 @@ export function TelemetryBar() {
       <span>{living}/{housingCap}</span>
       <span className="text-muted">stress {Math.round(stress)}</span>
       <span className="text-emerald">renown {renown}</span>
+      <span className="text-cyan">tower {highest}/100</span>
     </header>
   );
 }

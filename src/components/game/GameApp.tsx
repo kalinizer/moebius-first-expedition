@@ -13,6 +13,10 @@ import { SmithyPanel } from "@/components/game/SmithyPanel";
 import { SummonPlaza } from "@/components/game/SummonPlaza";
 import { SynthesisPanel } from "@/components/game/SynthesisPanel";
 import { TelemetryBar } from "@/components/game/TelemetryBar";
+import { CodexPanel } from "@/components/game/CodexPanel";
+import { CraftPanel } from "@/components/game/CraftPanel";
+import { RelationsPanel } from "@/components/game/RelationsPanel";
+import { TowerPanel } from "@/components/game/TowerPanel";
 
 export function GameApp() {
   const ready = useGame((state) => state.ready);
@@ -72,6 +76,10 @@ export function GameApp() {
       <MemorialDrawer />
       <SmithyPanel />
       <GiftPanel />
+      <TowerPanel />
+      <CraftPanel />
+      <RelationsPanel />
+      <CodexPanel />
       <DebriefPanel />
       {notice ? (
         <button

@@ -30,7 +30,10 @@ export type Overlay =
   | "smithy"
   | "memorial"
   | "gift"
-  | "codex";
+  | "codex"
+  | "tower"
+  | "craft"
+  | "relations";
 
 export type Banner = "normal" | "advanced";
 
@@ -114,6 +117,7 @@ export interface Hero {
   station: Station;
   bondedWith: string | null;
   swornEnemy: string | null;
+  className: string;
   palette: [string, string, string, string];
   look: { body: number; hair: number; mark: number };
   bio: string;
@@ -179,7 +183,11 @@ export interface CombatUnit {
   archetype: Archetype | "beast";
   weapon: string;
   bondedWith?: string | null;
+  engraving?: string;
+  engravingAwake?: boolean;
   boss?: boolean;
+  mimic?: boolean;
+  structure?: "gate" | "cart";
   part?: string;
   flash: number;
   skillUse: Record<string, number>;
@@ -204,6 +212,10 @@ export interface CombatState {
   fusions: string[];
   goldPending: number;
   bossName?: string;
+  zone?: string;
+  tint?: string;
+  daily?: boolean;
+  drops?: { scrap: number; timber: number; reagent: number; essence: number; pages: number };
 }
 
 export interface Debrief {
@@ -216,6 +228,23 @@ export interface Debrief {
   deaths: { name: string; weapon: string }[];
   injuries: { name: string; injury: string }[];
   fusions: string[];
+}
+
+export interface Bag {
+  scrap: number;
+  timber: number;
+  reagent: number;
+  essence: number;
+  pages: number;
+  tonics: number;
+}
+
+export interface Relation {
+  id: string;
+  a: string;
+  b: string;
+  score: number;
+  kind: "pact" | "rift" | "jealous" | "kin";
 }
 
 export interface GameSnapshot {
@@ -253,6 +282,15 @@ export interface GameSnapshot {
   iselleStep: number;
   forgedBonus: number;
   notice: string | null;
+  highestFloor: number;
+  selectedFloor: number;
+  party: string[];
+  bag: Bag;
+  relations: Relation[];
+  lastSeen: number;
+  deeds: string[];
+  library: string[];
+  dailyRun: boolean;
 }
 
 export interface PullResult {
@@ -312,5 +350,15 @@ export interface GameActions {
   treat: (heroId: string) => void;
   advanceIselle: () => void;
   clearNotice: () => void;
+  setSelectedFloor: (floor: number) => void;
+  toggleParty: (heroId: string) => void;
+  craftItem: (recipeId: string) => void;
+  buyBook: (bookId: string) => void;
+  upgradeFacility: (facilityId: string) => void;
+  comfort: (heroId: string) => void;
+  sealPact: (heroId: string) => void;
+  startDaily: () => void;
+  focusFire: (x: number, y: number) => void;
+  useTonic: () => void;
 }
 

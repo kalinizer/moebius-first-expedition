@@ -114,6 +114,7 @@ export function createHero(
     station: "idle",
     bondedWith: null,
     swornEnemy: null,
+    className: "",
     palette: pigment,
     look: { body: rng.int(5), hair: rng.int(5), mark: rng.int(5) },
     bio: anomaly

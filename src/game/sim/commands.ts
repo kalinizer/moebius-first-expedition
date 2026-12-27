@@ -112,3 +112,42 @@ export function withEvacuate(state: GameSnapshot): GameSnapshot {
     },
   };
 }
+
+export function withFocus(state: GameSnapshot, x: number, y: number): GameSnapshot {
+  const combat = state.combat;
+  if (!combat || combat.status !== "live") return state;
+  if (combat.ce < 30) return { ...state, notice: "Not enough Command Energy." };
+  const units = combat.units.map((unit) => {
+    if (unit.side !== "hero" || unit.hp <= 0 || unit.structure) return unit;
+    if (unit.stress > 78 && unit.composure < 40) return { ...unit, refusal: "[Panicked]" };
+    return { ...unit, order: { x, y }, refusal: null };
+  });
+  return {
+    ...state,
+    notice: null,
+    combat: {
+      ...combat,
+      ce: combat.ce - 30,
+      units,
+      log: [...combat.log.slice(-11), "Focus fire. The squad shares one arrow."],
+    },
+  };
+}
+
+export function withTonic(state: GameSnapshot): GameSnapshot {
+  const combat = state.combat;
+  if (!combat || combat.status !== "live") return state;
+  if ((state.bag?.tonics ?? 0) <= 0) return { ...state, notice: "No field tonics." };
+  const units = clone(combat.units);
+  const hurt = units
+    .filter((unit) => unit.side === "hero" && !unit.structure && unit.hp > 0)
+    .sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
+  if (!hurt) return state;
+  hurt.hp = Math.min(hurt.maxHp, hurt.hp + hurt.maxHp * 0.3);
+  return {
+    ...state,
+    bag: { ...state.bag, tonics: state.bag.tonics - 1 },
+    notice: null,
+    combat: { ...combat, units, log: [...combat.log.slice(-11), `Tonic on ${hurt.name}.`] },
+  };
+}

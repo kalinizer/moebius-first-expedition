@@ -76,6 +76,15 @@ export function createNewGame(difficulty: Difficulty, seedRaw?: string): GameSna
     iselleStep: 0,
     forgedBonus: 0,
     notice: null,
+    highestFloor: 0,
+    selectedFloor: 1,
+    party: [],
+    bag: { scrap: 4, timber: 2, reagent: 2, essence: 0, pages: 0, tonics: 0 },
+    relations: [],
+    lastSeen: Date.now(),
+    deeds: [],
+    library: [],
+    dailyRun: false,
   };
 
   for (let i = 0; i < STARTING.levy; i++) {

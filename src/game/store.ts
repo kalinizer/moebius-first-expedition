@@ -4,14 +4,17 @@ import { ISELLE_STEPS } from "@/game/content/iselle";
 import type { Banner, Difficulty, GameActions, GameSnapshot, Overlay, Station, Terrace } from "@/game/types";
 import { advanceShift, assignStation, forgeCommit, fuseStones, giftHero, setTerrace, spar } from "@/game/sim/citadel";
 import { startCombat, stepCombat } from "@/game/sim/combat";
-import { withArrow, withEvacuate, withRally, withSlow } from "@/game/sim/commands";
+import { withArrow, withEvacuate, withFocus, withRally, withSlow, withTonic } from "@/game/sim/commands";
 import { pullBanner } from "@/game/sim/gacha";
 import { enshrine } from "@/game/sim/memorial";
 import { createNewGame } from "@/game/sim/newGame";
 import { beginPromotion, tickPromotion } from "@/game/sim/promotion";
-import { fromDisk, toDisk } from "@/game/sim/save";
+import { fromDisk, normalize, toDisk } from "@/game/sim/save";
 import { commitSynthesis as runSynthesis } from "@/game/sim/synthesis";
 import { treatOne } from "@/game/sim/injuries";
+import { catchUp } from "@/game/sim/offline";
+import { buyBook, craftItem, upgradeFacility } from "@/game/sim/craft";
+import { comfort, sealPact } from "@/game/sim/relations";
 
 export type GameStore = GameSnapshot & GameActions;
 
@@ -48,6 +51,16 @@ const ACTION_KEYS: (keyof GameActions)[] = [
   "treat",
   "advanceIselle",
   "clearNotice",
+  "setSelectedFloor",
+  "toggleParty",
+  "craftItem",
+  "buyBook",
+  "upgradeFacility",
+  "comfort",
+  "sealPact",
+  "startDaily",
+  "focusFire",
+  "useTonic",
 ];
 
 function blank(): GameSnapshot {
@@ -86,6 +99,15 @@ function blank(): GameSnapshot {
     iselleStep: 0,
     forgedBonus: 0,
     notice: null,
+    highestFloor: 0,
+    selectedFloor: 1,
+    party: [],
+    bag: { scrap: 0, timber: 0, reagent: 0, essence: 0, pages: 0, tonics: 0 },
+    relations: [],
+    lastSeen: 0,
+    deeds: [],
+    library: [],
+    dailyRun: false,
   };
 }
 
@@ -105,8 +127,11 @@ export const useGame = create<GameStore>((set, get) => ({
   ready: false,
   hydrate: () => {
     const loaded = fromDisk();
-    if (loaded) set({ ...loaded, ready: true });
-    else set({ ready: true });
+    if (loaded) {
+      const caught = catchUp(normalize(loaded));
+      toDisk(caught);
+      set({ ...caught, ready: true });
+    } else set({ ready: true });
   },
   newGame: (difficulty: Difficulty, seed?: string) => {
     commit(set, createNewGame(difficulty, seed));
@@ -194,7 +219,7 @@ export const useGame = create<GameStore>((set, get) => ({
   evacuate: () => set({ ...withEvacuate(snap(get())), ready: true }),
   enshrine: (relicId: string) => commit(set, enshrine(snap(get()), relicId)),
   dismissDebrief: () =>
-    commit(set, { ...snap(get()), screen: "citadel", debrief: null, combat: null, overlay: null }),
+    commit(set, { ...snap(get()), screen: "citadel", debrief: null, combat: null, overlay: null, dailyRun: false }),
   treat: (heroId: string) => {
     const state = snap(get());
     if (state.gold < 40) {
@@ -222,4 +247,26 @@ export const useGame = create<GameStore>((set, get) => ({
     commit(set, { ...state, iselleStep: Math.min(ISELLE_STEPS.length, state.iselleStep + 1) });
   },
   clearNotice: () => set({ notice: null }),
+  setSelectedFloor: (floor: number) => {
+    const state = snap(get());
+    const next = Math.max(1, Math.min(100, Math.floor(floor)));
+    commit(set, { ...state, selectedFloor: next, dailyRun: false });
+  },
+  toggleParty: (heroId: string) => {
+    const state = snap(get());
+    const has = state.party.includes(heroId);
+    const party = has ? state.party.filter((id) => id !== heroId) : [...state.party, heroId].slice(0, 5);
+    commit(set, { ...state, party });
+  },
+  craftItem: (recipeId: string) => commit(set, craftItem(snap(get()), recipeId)),
+  buyBook: (bookId: string) => commit(set, buyBook(snap(get()), bookId)),
+  upgradeFacility: (facilityId: string) => commit(set, upgradeFacility(snap(get()), facilityId)),
+  comfort: (heroId: string) => commit(set, comfort(snap(get()), heroId)),
+  sealPact: (heroId: string) => commit(set, sealPact(snap(get()), heroId)),
+  startDaily: () => {
+    const state = snap(get());
+    commit(set, startCombat({ ...state, dailyRun: true }));
+  },
+  focusFire: (x: number, y: number) => set({ ...withFocus(snap(get()), x, y), ready: true }),
+  useTonic: () => set({ ...withTonic(snap(get())), ready: true }),
 }));

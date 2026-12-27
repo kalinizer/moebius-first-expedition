@@ -1,13 +1,12 @@
-import { FLOORS } from "@/game/content/floors";
-import { MONSTERS } from "@/game/content/monsters";
 import { rngFromMaster } from "@/game/rng";
-import type { Archetype, CombatState, CombatUnit, Debrief, Difficulty, GameSnapshot, Hero } from "@/game/types";
+import type { Archetype, CombatState, CombatUnit, Debrief, GameSnapshot, Hero } from "@/game/types";
 import { floorGold } from "@/game/sim/economy";
 import { applyFusion } from "@/game/sim/fusion";
 import { rollInjury } from "@/game/sim/injuries";
 import { bury } from "@/game/sim/memorial";
-
-const MULT: Record<Difficulty, number> = { standard: 1, hardcore: 1.25, unmeasurable: 1.45 };
+import { buildFloor } from "@/game/sim/tower";
+import { engravedDamage, sagePulse } from "@/game/sim/engrave";
+import { tryAdvanceClass } from "@/game/sim/classes";
 
 function clamp(n: number, a: number, b: number): number {
   return Math.max(a, Math.min(b, n));
@@ -66,67 +65,77 @@ function heroUnit(hero: Hero, index: number): CombatUnit {
     archetype: hero.archetype,
     weapon: hero.weapon,
     bondedWith: hero.bondedWith,
+    engraving: hero.engraving,
+    engravingAwake: hero.engravingAwake,
     flash: 0,
     skillUse: { ...hero.skills },
   };
 }
 
 export function startCombat(state: GameSnapshot): GameSnapshot {
-  const living = state.heroes
-    .filter((hero) => hero.alive)
-    .slice()
-    .sort((a, b) => b.terrace - a.terrace || b.level - a.level)
-    .slice(0, 5);
+  const livingAll = state.heroes.filter((hero) => hero.alive);
+  const picked = state.party
+    .map((id) => livingAll.find((hero) => hero.id === id))
+    .filter((hero): hero is Hero => Boolean(hero));
+  const living = (picked.length ? picked : livingAll.slice().sort((a, b) => b.terrace - a.terrace || b.level - a.level)).slice(0, 5);
   if (living.length === 0) return { ...state, notice: "No one left who can deploy." };
-  let floor = 1;
-  if (state.renown > 40) floor = 2;
-  if (state.renown > 90) floor = 3;
-  const def = FLOORS.find((entry) => entry.floor === floor) ?? FLOORS[0]!;
-  const scale = MULT[state.difficulty];
-  const enemies: CombatUnit[] = def.spawns.map((spawn, index) => {
-    const monster = MONSTERS[spawn.id] ?? MONSTERS.goblin_scrapper!;
-    const hp = monster.hp * scale;
-    return {
-      id: `e-${floor}-${index}`,
-      name: monster.name,
-      side: "enemy",
-      x: spawn.x,
-      y: spawn.y,
-      hp,
-      maxHp: hp,
-      atk: monster.atk * scale,
-      def: monster.def,
-      speed: monster.speed,
-      range: monster.range,
-      cooldown: 0.2 + index * 0.1,
-      anim: "idle",
-      facing: -1,
-      order: null,
-      refusal: null,
-      stress: 0,
-      loyalty: 100,
-      composure: 50,
-      sanity: 100,
-      star: monster.star,
-      archetype: monster.range > 12 ? "ranged" : "beast",
-      weapon: monster.boss ? "War Cleaver" : "Scrap",
-      boss: monster.boss,
-      flash: 0,
-      skillUse: {},
-    };
-  });
+  const floor = state.dailyRun ? Math.max(1, Math.min(100, 4 + (state.day % 17))) : state.selectedFloor || 1;
+  if (!state.dailyRun && floor > (state.highestFloor ?? 0) + 1) {
+    return { ...state, notice: `Floor ${floor} is still sealed. Clear ${floor - 1} first.` };
+  }
+  const built = buildFloor(state.seed, floor, state.difficulty);
+  const enemies: CombatUnit[] = built.spawns.map((spawn, index) => ({
+    id: `e-${floor}-${index}`,
+    name: spawn.name,
+    side: "enemy" as const,
+    x: spawn.x,
+    y: spawn.y,
+    hp: spawn.hp,
+    maxHp: spawn.hp,
+    atk: spawn.atk,
+    def: spawn.def,
+    speed: spawn.mimic ? 0 : spawn.speed,
+    range: spawn.range,
+    cooldown: spawn.mimic ? 99 : 0.2 + index * 0.08,
+    anim: "idle" as const,
+    facing: -1 as const,
+    order: null,
+    refusal: null,
+    stress: 0,
+    loyalty: 100,
+    composure: 50,
+    sanity: 100,
+    star: spawn.star,
+    archetype: spawn.range > 12 ? "ranged" : "beast",
+    weapon: spawn.boss ? "War Cleaver" : "Scrap",
+    boss: spawn.boss,
+    mimic: spawn.mimic,
+    flash: 0,
+    skillUse: {},
+  }));
+  const structures: CombatUnit[] = [];
+  if (built.objective === "siege") {
+    structures.push(structureUnit("gate", "Citadel Gate", 12, 50, 180 + floor * 8, 4));
+  }
+  if (built.objective === "escort") {
+    structures.push({
+      ...structureUnit("cart", "Supply Cart", 20, 62, 90 + floor * 4, 2),
+      speed: 3.2,
+      order: { x: 92, y: 55 },
+    });
+  }
   const combat: CombatState = {
     floor,
-    title: def.title,
-    objective: def.objective,
-    timeLeft: def.time,
+    title: built.title,
+    objective: built.objective,
+    timeLeft: built.time,
     elapsed: 0,
     ce: 100,
     ceRegen: 4,
     slowMo: false,
     slowMoHold: 0,
-    units: [...living.map(heroUnit), ...enemies],
-    log: [`Floor ${floor}. ${def.title}. ${def.objective}.`],
+    units: [...living.map(heroUnit), ...structures, ...enemies],
+    log: [`Floor ${floor}. ${built.zone}. ${built.objective}.`],
     status: "live",
     kills: 0,
     rally: null,
@@ -134,8 +143,43 @@ export function startCombat(state: GameSnapshot): GameSnapshot {
     fusions: [],
     goldPending: 0,
     bossName: enemies.find((unit) => unit.boss)?.name,
+    zone: built.zone,
+    tint: built.tint,
+    daily: state.dailyRun,
+    drops: built.drops,
   };
   return { ...state, combat, screen: "combat", overlay: null, notice: null, debrief: null };
+}
+
+function structureUnit(kind: "gate" | "cart", name: string, x: number, y: number, hp: number, def: number): CombatUnit {
+  return {
+    id: kind,
+    name,
+    side: "hero",
+    x,
+    y,
+    hp,
+    maxHp: hp,
+    atk: 0,
+    def,
+    speed: 0,
+    range: 0,
+    cooldown: 99,
+    anim: "idle",
+    facing: 1,
+    order: null,
+    refusal: null,
+    stress: 0,
+    loyalty: 100,
+    composure: 100,
+    sanity: 100,
+    star: 1,
+    archetype: "support",
+    weapon: kind,
+    structure: kind,
+    flash: 0,
+    skillUse: {},
+  };
 }
 
 function stepToward(unit: CombatUnit, x: number, y: number, sim: number): void {
@@ -209,7 +253,20 @@ export function stepCombat(state: GameSnapshot, realDt: number): GameSnapshot {
     }
     unit.cooldown -= sim;
     const foes = next.units.filter((other) => other.side !== unit.side && other.hp > 0);
-    const foe = nearest(unit, foes);
+    let foe = nearest(unit, foes);
+    if (unit.mimic) {
+      const near = next.units.some((other) => other.side === "hero" && !other.structure && other.hp > 0 && dist(unit, other) < 14);
+      if (!near) {
+        unit.anim = "idle";
+        continue;
+      }
+      unit.speed = 9;
+      unit.cooldown = Math.min(unit.cooldown, 0.2);
+    }
+    if (unit.side === "enemy" && next.objective === "siege") {
+      const gate = next.units.find((other) => other.structure === "gate" && other.hp > 0);
+      if (gate) foe = gate;
+    }
     const rallyHere =
       next.rally && unit.side === "hero" && dist(unit, next.rally) < 16;
     if (rallyHere) {
@@ -232,7 +289,9 @@ export function stepCombat(state: GameSnapshot, realDt: number): GameSnapshot {
     }
     if (!foe || unit.hp <= 0 || unit.cooldown > 0) continue;
     if (dist(unit, foe) > unit.range) continue;
-    const damage = Math.max(1, unit.atk * (0.85 + rng.next() * 0.3) - foe.def * 0.4);
+    if (unit.structure || unit.atk <= 0) continue;
+    const raw = Math.max(1, unit.atk * (0.85 + rng.next() * 0.3) - foe.def * 0.4);
+    const damage = engravedDamage(raw, unit, foe);
     foe.hp -= damage;
     foe.flash = 0.16;
     foe.anim = "hit";
@@ -258,6 +317,10 @@ export function stepCombat(state: GameSnapshot, realDt: number): GameSnapshot {
           next.log.push(`${unit.name} awakens ${gained.name}.`);
         }
       }
+      sagePulse(
+        unit,
+        next.units.filter((other) => other.side === "hero"),
+      );
     }
     if (foe.side === "hero") bumpSkill(foe, "pain");
     if (foe.hp <= 0) {
@@ -268,9 +331,15 @@ export function stepCombat(state: GameSnapshot, realDt: number): GameSnapshot {
     }
   }
 
-  const heroesAlive = next.units.some((unit) => unit.side === "hero" && unit.hp > 0);
+  const heroesAlive = next.units.some((unit) => unit.side === "hero" && unit.hp > 0 && !unit.structure);
   const enemiesAlive = next.units.some((unit) => unit.side === "enemy" && unit.hp > 0);
-  if (!enemiesAlive) next.status = "victory";
+  const cart = next.units.find((unit) => unit.structure === "cart");
+  const gate = next.units.find((unit) => unit.structure === "gate");
+  const slipped = next.units.some((unit) => unit.side === "hero" && !unit.structure && unit.hp > 0 && unit.x >= 85);
+  if ((cart && cart.hp <= 0) || (gate && gate.hp <= 0)) next.status = "defeat";
+  else if (cart && cart.x >= 88) next.status = "victory";
+  else if (next.objective === "infiltrate" && slipped) next.status = "victory";
+  else if (!enemiesAlive && heroesAlive) next.status = "victory";
   else if (!heroesAlive) next.status = "defeat";
   else if (next.timeLeft <= 0) next.status = "defeat";
   else if (next.portal && next.portal.t <= 0) {
@@ -326,7 +395,7 @@ function resolve(state: GameSnapshot, combat: CombatState): GameSnapshot {
       if (wounded.injuries.length > before) {
         injuries.push({ name: hero.name, injury: wounded.injuries[wounded.injuries.length - 1]! });
       }
-      next.heroes[index] = wounded;
+      next.heroes[index] = tryAdvanceClass(wounded);
     }
   }
 
@@ -335,7 +404,7 @@ function resolve(state: GameSnapshot, combat: CombatState): GameSnapshot {
     title: combat.title,
     victory,
     gold,
-    renown: victory ? 12 + combat.floor * 4 : 2,
+    renown: victory ? 6 + Math.floor(combat.floor / 2) : 1,
     highlights: [
       victory ? `${combat.title} cleared.` : `${combat.title} failed.`,
       `${combat.kills} hostiles down.`,
@@ -347,9 +416,37 @@ function resolve(state: GameSnapshot, combat: CombatState): GameSnapshot {
     fusions,
   };
 
+  const drop = victory && combat.drops ? combat.drops : { scrap: 0, timber: 0, reagent: 0, essence: 0, pages: 0 };
+  const bag = {
+    scrap: (next.bag?.scrap ?? 0) + drop.scrap,
+    timber: (next.bag?.timber ?? 0) + drop.timber,
+    reagent: (next.bag?.reagent ?? 0) + drop.reagent,
+    essence: (next.bag?.essence ?? 0) + drop.essence,
+    pages: (next.bag?.pages ?? 0) + drop.pages,
+    tonics: next.bag?.tonics ?? 0,
+  };
+  const bossDown = victory && Boolean(combat.bossName);
+  const deed = bossDown ? `boss-${combat.floor}` : "";
+  const deeds = deed && !next.deeds.includes(deed) ? [...next.deeds, deed] : next.deeds;
+  if (bossDown) {
+    next = {
+      ...next,
+      heroes: next.heroes.map((hero) => {
+        if (!hero.alive) return hero;
+        const fought = combat.units.some((unit) => unit.heroId === hero.id && unit.hp > 0);
+        if (!fought) return hero;
+        return { ...hero, skills: { ...hero.skills, composure: (hero.skills.composure ?? 0) + 1 } };
+      }),
+    };
+  }
+
   return {
     ...next,
     gold: next.gold + gold,
+    bag,
+    deeds,
+    highestFloor: victory && !combat.daily ? Math.max(next.highestFloor ?? 0, combat.floor) : next.highestFloor ?? 0,
+    dailyRun: false,
     renown: next.renown + debrief.renown,
     combat: { ...combat, goldPending: gold },
     debrief,

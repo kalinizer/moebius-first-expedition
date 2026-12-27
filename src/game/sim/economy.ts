@@ -10,7 +10,8 @@ const GOLD_MULT: Record<Difficulty, number> = {
 const DEFEAT_MULT = 0.35;
 
 export function floorGold(floor: number, difficulty: Difficulty, victory: boolean): number {
-  const base = FLOORS.find((entry) => entry.floor === floor)?.gold ?? 0;
+  const listed = FLOORS.find((entry) => entry.floor === floor)?.gold;
+  const base = listed ?? Math.round(70 + floor * 18);
   const scaled = base * GOLD_MULT[difficulty] * (victory ? 1 : DEFEAT_MULT);
   return Math.round(scaled);
 }

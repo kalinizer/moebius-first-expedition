@@ -43,6 +43,8 @@ export function CombatStage() {
   const issueArrow = useGame((state) => state.issueArrow);
   const rally = useGame((state) => state.rally);
   const evacuate = useGame((state) => state.evacuate);
+  const focusFire = useGame((state) => state.focusFire);
+  const useTonic = useGame((state) => state.useTonic);
   const [focus, setFocus] = useState<string | null>(null);
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
 
@@ -67,7 +69,7 @@ export function CombatStage() {
             canvas.height = Math.max(1, Math.floor(rect.height * dpr));
           }
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.fillStyle = "#1c1612";
+          ctx.fillStyle = current.tint || "#1c1612";
           ctx.fillRect(0, 0, rect.width, rect.height);
           ctx.strokeStyle = "#3f2e22";
           for (let i = 0; i < 8; i++) ctx.strokeRect(20, 30 + i * 8, rect.width - 40, 2);
@@ -156,6 +158,12 @@ export function CombatStage() {
         ))}
         <button type="button" className="min-h-12 border border-gold px-3 text-gold" onClick={() => rally(30, 50)}>
           Rally 40
+        </button>
+        <button type="button" className="min-h-12 border border-cyan px-3" onClick={() => focusFire(70, 50)}>
+          Focus 30
+        </button>
+        <button type="button" className="min-h-12 border border-violet px-3 text-violet" onClick={useTonic}>
+          Tonic
         </button>
         <button type="button" className="min-h-12 border border-emerald px-3 text-emerald" onClick={evacuate}>
           Evacuate 80

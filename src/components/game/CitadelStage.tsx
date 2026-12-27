@@ -140,7 +140,10 @@ export function CitadelStage() {
   const rail: { label: string; run: () => void }[] = [
     { label: "Shift", run: advanceShift },
     { label: "Summon", run: () => openOverlay("summon") },
-    { label: "Tower", run: startExpedition },
+    { label: "Tower", run: () => openOverlay("tower") },
+    { label: "Craft", run: () => openOverlay("craft") },
+    { label: "Bonds", run: () => openOverlay("relations") },
+    { label: "Codex", run: () => openOverlay("codex") },
     { label: "Memorial", run: () => openOverlay("memorial") },
     { label: "Synthesis", run: () => openOverlay("synthesis") },
     { label: "Promotion", run: () => openOverlay("promotion") },
