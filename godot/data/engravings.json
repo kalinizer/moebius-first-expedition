@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "notes": "Dormant engravings awaken under near-death stress or a survived Promotion trial. effects are multiplicative/stat hints read by the simulation; keys are descriptive and stable.",
+  "engravings": [
+    {
+      "id": "wind_arrow",
+      "name": "Blessing of the Wind Arrow",
+      "grade": "A",
+      "trigger_tags": ["near_death", "promotion"],
+      "effects": {"dexterity_mult": 1.25, "ranged_damage_mult": 1.15},
+      "description": "A dormant current rides the shaft. Awake, arrows hold their line through gust and smoke."
+    },
+    {
+      "id": "sage_tears",
+      "name": "Tears of the Sage",
+      "grade": "A",
+      "trigger_tags": ["promotion"],
+      "effects": {"intelligence_mult": 1.20, "mana_regen_mult": 1.25},
+      "description": "Salt from a college that burned before the bearer was born. Awake, composure spends as mana."
+    },
+    {
+      "id": "water_king",
+      "name": "Descendants of the Water King",
+      "grade": "A",
+      "trigger_tags": ["near_death", "promotion"],
+      "effects": {"dexterity_mult": 1.20, "mire_resist": 1.0},
+      "description": "A tidal claim in the blood. Awake, flood and mire part for the bearer."
+    },
+    {
+      "id": "golden_bloodline",
+      "name": "Golden Bloodline",
+      "grade": "S",
+      "trigger_tags": ["promotion"],
+      "effects": {"all_stats_mult": 1.15, "origin_memory_awakening": 0.2},
+      "description": "The sealed blood of a fallen Dragonian house. It remembers a crown it never wore."
+    },
+    {
+      "id": "furnace_heart",
+      "name": "Furnace Heart",
+      "grade": "B",
+      "trigger_tags": ["near_death"],
+      "effects": {"damage_below_half_hp": 0.25, "damage_taken_below_half_hp": -0.15},
+      "description": "A coal that never banks behind the ribs. Wounds tighten the bearer instead of slowing them."
+    },
+    {
+      "id": "glass_oath",
+      "name": "Glass Oath",
+      "grade": "B",
+      "trigger_tags": ["near_death", "promotion"],
+      "effects": {"refusal_damage_mult": 1.30},
+      "description": "A vow fired clear and left brittle on purpose. A broken word shatters into one perfect cut."
+    },
+    {
+      "id": "night_market",
+      "name": "Night Market",
+      "grade": "C",
+      "trigger_tags": ["promotion"],
+      "effects": {"gold_reward_mult": 1.10, "evasion": 0.05},
+      "description": "A stall-ledger written in lamplight and missing coin. Scavenged seconds return as a spare bolt."
+    },
+    {
+      "id": "kiln_hand",
+      "name": "Kiln Hand",
+      "grade": "B",
+      "trigger_tags": ["promotion"],
+      "effects": {"forge_quality_bonus": 0.08, "smithing_aptitude_bonus": 15},
+      "description": "Fingers that remember the fire's true temperature. Forged blows bite and repairs hold."
+    },
+    {
+      "id": "quiet_star",
+      "name": "Quiet Star",
+      "grade": "C",
+      "trigger_tags": ["promotion"],
+      "effects": {"evasion": 0.08, "damage_while_calm": 0.15},
+      "description": "A point of light that refuses to announce itself. Hard to fix in a crowd."
+    },
+    {
+      "id": "iron_root",
+      "name": "Iron Root",
+      "grade": "C",
+      "trigger_tags": ["near_death"],
+      "effects": {"defense_mult": 1.12},
+      "description": "A mountain village's stubbornness sunk into the ankles."
+    },
+    {
+      "id": "ember_tongue",
+      "name": "Ember Tongue",
+      "grade": "B",
+      "trigger_tags": ["promotion"],
+      "effects": {"fire_damage_mult": 1.20},
+      "description": "The first word of a spell that was never allowed to finish."
+    },
+    {
+      "id": "glass_step",
+      "name": "Glass Step",
+      "grade": "C",
+      "trigger_tags": ["near_death"],
+      "effects": {"stealth_exp_mult": 1.20, "evasion": 0.06},
+      "description": "A thief's last lesson, carried quietly by someone who never met the thief."
+    }
+  ]
+}

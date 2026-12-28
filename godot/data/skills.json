@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "proficiency_notes": "Base skills derive level = clamp(1 + floor(counter / uses_per_level), 1, max_level). Recipes unlock when every requirement level and the trigger counter threshold are met. Effects are read by CombatSimulator via SkillFusionGraph.skill_effect().",
+  "skills": [
+    {"id": "basic_swordsmanship", "name": "Basic Swordsmanship", "kind": "base", "max_level": 10, "counter": "sword_exp", "uses_per_level": 12, "description": "Every swing with a blade teaches the wrist something."},
+    {"id": "basic_shield", "name": "Basic Shield Techniques", "kind": "base", "max_level": 10, "counter": "shield_exp", "uses_per_level": 12, "description": "Guard high, guard low, breathe behind the board."},
+    {"id": "combat_instinct", "name": "Combat Instinct", "kind": "base", "max_level": 10, "counter": "combat_instinct_exp", "uses_per_level": 20, "description": "The body reads a wind-up before the mind names it."},
+    {"id": "basic_spear", "name": "Basic Spear", "kind": "base", "max_level": 10, "counter": "spear_exp", "uses_per_level": 12, "description": "The point goes where the breath goes."},
+    {"id": "focus_breathing", "name": "Focus / Breathing", "kind": "base", "max_level": 10, "counter": "breath_exp", "uses_per_level": 12, "description": "Long exhale, steady hand."},
+    {"id": "basic_archery", "name": "Basic Archery", "kind": "base", "max_level": 10, "counter": "bow_exp", "uses_per_level": 12, "description": "Draw, anchor, release."},
+    {"id": "wind_affinity", "name": "Wind Affinity / Movement", "kind": "base", "max_level": 10, "counter": "moving_shots", "uses_per_level": 4, "description": "Reading drift and drop while on the move."},
+    {"id": "lower_fire_magic", "name": "Lower Fire Magic", "kind": "base", "max_level": 10, "counter": "fire_exp", "uses_per_level": 12, "description": "A small flame, held without apology."},
+    {"id": "mana_circulation", "name": "Mana Circulation", "kind": "base", "max_level": 10, "counter": "mana_exp", "uses_per_level": 12, "description": "Spend the well, then walk it full again."},
+    {"id": "stealthy_movements", "name": "Stealthy Movements", "kind": "base", "max_level": 10, "counter": "stealth_exp", "uses_per_level": 12, "description": "Weight on the ball of the foot, breath under the noise."},
+    {"id": "basic_dagger", "name": "Basic Dagger", "kind": "base", "max_level": 10, "counter": "dagger_exp", "uses_per_level": 12, "description": "Short blade, short distance, no ceremony."},
+    {"id": "berserk", "name": "Berserk", "kind": "base", "max_level": 10, "counter": "rage_exp", "uses_per_level": 12, "description": "Pain becomes fuel when the line breaks."},
+    {"id": "composure", "name": "Composure", "kind": "base", "max_level": 10, "counter": "composure_exp", "uses_per_level": 15, "description": "The stance that does not break."},
+    {"id": "pain_tolerance", "name": "Pain Tolerance", "kind": "base", "max_level": 10, "counter": "pain_count", "uses_per_level": 5, "description": "Learn what the body can survive and file it away."},
+    {"id": "indomitability", "name": "Indomitability", "kind": "base", "max_level": 10, "counter": "indomitable_exp", "uses_per_level": 15, "description": "Refusing the ground, one breath at a time."},
+
+    {"id": "sword_shield_technique", "name": "Sword-Shield Technique", "kind": "fused", "max_level": 10, "description": "Blade and guard lock into a counter-slash parry."},
+    {"id": "intermediate_sword_technique", "name": "Intermediate Sword Technique", "kind": "fused", "max_level": 10, "description": "Multi-hit aura slashes that follow a survived ambush."},
+    {"id": "exceed", "name": "Exceed", "kind": "achievement", "max_level": 1, "description": "Breaks the star cap. Rage without sanity loss."},
+    {"id": "gale_sniping", "name": "Gale Sniping", "kind": "fused", "max_level": 10, "description": "Piercing wind-imbued arrows that hold their line."},
+    {"id": "advanced_magical_formula", "name": "Advanced Magical Formula", "kind": "fused", "max_level": 10, "description": "Dual-chant casting; flame and mana circulate as one."},
+    {"id": "pierce_point_mastery", "name": "Pierce-Point Mastery", "kind": "fused", "max_level": 10, "description": "A focused thrust that ignores 40% of physical armour."},
+    {"id": "phantom_step", "name": "Phantom Step", "kind": "fused", "max_level": 10, "description": "A brief step out of sight after a backstab."},
+    {"id": "dragon_slayer", "name": "Dragon Slayer", "kind": "achievement", "max_level": 1, "description": "Passive status immunity and +50% damage against Dragons."}
+  ],
+  "recipes": [
+    {
+      "id": "sword_shield_technique",
+      "name": "Sword-Shield Technique",
+      "kind": "fused",
+      "requirements": {"basic_swordsmanship": 5, "basic_shield": 5},
+      "trigger": {"counter": "block_count", "min": 30},
+      "effects": {"damage_taken_mult": 0.88, "physical_damage_mult": 1.05},
+      "grants": "counter_slash_parry",
+      "description": "Sword Lv.5 + Shield Lv.5; block 30+ blows."
+    },
+    {
+      "id": "intermediate_sword_technique",
+      "name": "Intermediate Sword Technique",
+      "kind": "fused",
+      "requirements": {"sword_shield_technique": 10, "combat_instinct": 5},
+      "trigger": {"counter": "ambush_survivals", "min": 1},
+      "effects": {"damage_mult": 1.10},
+      "grants": "multi_hit_aura_slashes",
+      "description": "Sword-Shield Lv.10 + Combat Instinct Lv.5; survive an ambush."
+    },
+    {
+      "id": "exceed",
+      "name": "Exceed",
+      "kind": "achievement",
+      "requirements": {"berserk": 6, "composure": 5, "pain_tolerance": 10},
+      "trigger": {"counter": "bonded_ally_deaths", "min": 1},
+      "effects": {"damage_mult": 1.25, "stress_gain_mult": 0.0, "sanity_loss_immune": 1},
+      "grants": "exceed_zero_sanity_rage",
+      "description": "Berserk Lv.6 + Composure Lv.5 + Pain Tolerance max; witness a bonded ally fall in a boss fight."
+    },
+    {
+      "id": "gale_sniping",
+      "name": "Gale Sniping",
+      "kind": "fused",
+      "requirements": {"basic_archery": 5, "wind_affinity": 5},
+      "trigger": {"counter": "moving_shots", "min": 50},
+      "effects": {"ranged_damage_mult": 1.15},
+      "grants": "piercing_wind_arrows",
+      "description": "Archery Lv.5 + Wind Affinity Lv.5; land 50+ moving shots."
+    },
+    {
+      "id": "advanced_magical_formula",
+      "name": "Advanced Magical Formula",
+      "kind": "fused",
+      "requirements": {"lower_fire_magic": 5, "mana_circulation": 5},
+      "trigger": {"counter": "mana_overflow_casts", "min": 1},
+      "effects": {"magic_damage_mult": 1.15},
+      "grants": "dual_chant_casting",
+      "description": "Fire Lv.5 + Mana Circulation Lv.5; cast through stamina overflow."
+    },
+    {
+      "id": "pierce_point_mastery",
+      "name": "Pierce-Point Mastery",
+      "kind": "fused",
+      "requirements": {"basic_spear": 5, "focus_breathing": 5},
+      "trigger": {"counter": "training_drills", "min": 20},
+      "effects": {"armor_pierce": 0.40},
+      "grants": "armor_pierce_40",
+      "description": "Spear Lv.5 + Focus Lv.5; extended thrust drills."
+    },
+    {
+      "id": "phantom_step",
+      "name": "Phantom Step",
+      "kind": "fused",
+      "requirements": {"stealthy_movements": 4, "basic_dagger": 5},
+      "trigger": {"counter": "silent_infiltration_clears", "min": 1},
+      "effects": {"evasion": 0.20},
+      "grants": "brief_invisibility_backstab",
+      "description": "Stealth Lv.4 + Dagger Lv.5; clear an infiltration floor unseen."
+    },
+    {
+      "id": "dragon_slayer",
+      "name": "Dragon Slayer",
+      "kind": "achievement",
+      "requirements": {"indomitability": 1, "pain_tolerance": 5},
+      "trigger": {"counter": "barehanded_dragon_kills", "min": 1},
+      "effects": {"dragon_damage_mult": 1.50, "status_immune": 1},
+      "grants": "dragon_slayer_passive",
+      "description": "Indomitability + Pain Tolerance; kill a Dragon-kin while unarmed and bleeding."
+    }
+  ]
+}
