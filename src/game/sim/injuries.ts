@@ -1,4 +1,4 @@
-import { INJURY_POOL } from "@/game/balance";
+import { COMBAT_TUNING, INJURY_POOL } from "@/game/balance";
 import type { Rng } from "@/game/rng";
 import type { Hero } from "@/game/types";
 
@@ -19,7 +19,7 @@ function copy(hero: Hero): Hero {
 }
 
 export function rollInjury(rng: Rng, hero: Hero, heavy: boolean): Hero {
-  if (!heavy && !rng.chance(0.45)) return hero;
+  if (!heavy && !rng.chance(COMBAT_TUNING.injuryLightChance)) return hero;
   if (hero.injuries.length >= 3) {
     const next = copy(hero);
     next.stress = clamp(next.stress + (heavy ? 18 : 10), 0, 100);

@@ -191,6 +191,11 @@ export interface CombatUnit {
   part?: string;
   flash: number;
   skillUse: Record<string, number>;
+  improvised?: boolean;
+  lowHpFlag?: boolean;
+  baseComposure?: number;
+  hitTimer?: number;
+  panicked?: boolean;
 }
 
 export interface CombatState {
@@ -216,6 +221,11 @@ export interface CombatState {
   tint?: string;
   daily?: boolean;
   drops?: { scrap: number; timber: number; reagent: number; essence: number; pages: number };
+  /** Fixed-step accumulator remainder (seconds). */
+  accum?: number;
+  /** Number of fixed simulation ticks already executed. */
+  tick?: number;
+  objectiveLabel?: string;
 }
 
 export interface Debrief {
@@ -228,6 +238,8 @@ export interface Debrief {
   deaths: { name: string; weapon: string }[];
   injuries: { name: string; injury: string }[];
   fusions: string[];
+  xpGained?: number;
+  extracted?: boolean;
 }
 
 export interface Bag {

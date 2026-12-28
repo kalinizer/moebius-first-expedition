@@ -17,11 +17,15 @@ function copyHero(hero: Hero): Hero {
   };
 }
 
+/** The crucible holds three souls. Extra selected fodder stays in the courtyard. */
+export const MAX_SYNTH_FODDER = 3;
+
 export function commitSynthesis(state: GameSnapshot): { state: GameSnapshot; result: SynthResult } {
   const host = state.heroes.find((hero) => hero.id === state.synthHostId && hero.alive);
   const fodder = state.synthFodderIds
     .map((id) => state.heroes.find((hero) => hero.id === id && hero.alive))
-    .filter((hero): hero is Hero => Boolean(hero && host && hero.id !== host.id));
+    .filter((hero): hero is Hero => Boolean(hero && host && hero.id !== host.id))
+    .slice(0, MAX_SYNTH_FODDER);
 
   if (!host) return { state, result: { ok: false, reason: "Choose a living host." } };
   if (fodder.length === 0) return { state, result: { ok: false, reason: "Sacrifice at least one other hero." } };

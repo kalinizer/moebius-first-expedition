@@ -1,7 +1,7 @@
 import { ENGRAVINGS } from "@/game/content/engravings";
 import { composeName } from "@/game/content/phonemes";
 import { professionForStar } from "@/game/content/professions";
-import { asStar } from "@/game/balance";
+import { LEVEL_GROWTH, asStar, starCap, xpToNext } from "@/game/balance";
 import { rngFromMaster } from "@/game/rng";
 import type { Archetype, Dimension, Hero, StarRank } from "@/game/types";
 
@@ -16,6 +16,26 @@ const PALETTES: Record<string, [string, string, string, string]> = {
 
 function clamp(n: number, a: number, b: number): number {
   return Math.max(a, Math.min(b, n));
+}
+
+/** Spend XP and grant deterministic archetype-weighted stat growth per level. */
+export function levelUpHero(hero: Hero): Hero {
+  let next = hero;
+  let guard = 0;
+  while (next.xp >= xpToNext(next.level) && next.level < starCap(next.star) && guard < 20) {
+    const growth = LEVEL_GROWTH[next.archetype];
+    next = {
+      ...next,
+      xp: next.xp - xpToNext(next.level),
+      level: next.level + 1,
+      strength: next.strength + growth.strength,
+      dexterity: next.dexterity + growth.dexterity,
+      intelligence: next.intelligence + growth.intelligence,
+      stamina: next.stamina + growth.stamina,
+    };
+    guard += 1;
+  }
+  return next;
 }
 
 export function createHero(

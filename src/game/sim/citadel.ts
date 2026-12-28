@@ -1,4 +1,3 @@
-import { HOUSING_CAP, starCap, xpToNext } from "@/game/balance";
 import { GIFTS } from "@/game/content/gifts";
 import { rngFromMaster } from "@/game/rng";
 import type { GameSnapshot, Hero, Station, Terrace } from "@/game/types";
@@ -8,6 +7,7 @@ import { pullBanner } from "@/game/sim/gacha";
 import { treatOne } from "@/game/sim/injuries";
 import { lobbyBeat } from "@/game/sim/lobby";
 import { tryAdvanceClass } from "@/game/sim/classes";
+import { levelUpHero } from "@/game/sim/heroes";
 
 function clamp(n: number, a: number, b: number): number {
   return Math.max(a, Math.min(b, n));
@@ -27,16 +27,6 @@ function copy(hero: Hero): Hero {
 
 function push(state: GameSnapshot, tone: GameSnapshot["log"][number]["tone"], text: string): GameSnapshot["log"] {
   return [...state.log.slice(-39), { id: `L${state.day}-${state.hour}-${state.log.length}`, tone, text }];
-}
-
-function bumpLevel(hero: Hero): Hero {
-  let next = hero;
-  let guard = 0;
-  while (next.xp >= xpToNext(next.level) && next.level < starCap(next.star) && guard < 12) {
-    next = { ...next, xp: next.xp - xpToNext(next.level), level: next.level + 1 };
-    guard += 1;
-  }
-  return next;
 }
 
 function bumpTopSkill(skills: Record<string, number>): Record<string, number> {
@@ -109,7 +99,7 @@ export function advanceShift(state: GameSnapshot): GameSnapshot {
     } else if (next.station === "tactics") {
       next.composure = clamp(next.composure + 2, 0, 100);
     }
-    return tryAdvanceClass(bumpLevel(next));
+    return tryAdvanceClass(levelUpHero(next));
   });
 
   let next: GameSnapshot = {
@@ -141,7 +131,7 @@ export function advanceShift(state: GameSnapshot): GameSnapshot {
       ],
     };
   }
-  if (next.heroes.filter((hero) => hero.alive).length > HOUSING_CAP) {
+  if (next.heroes.filter((hero) => hero.alive).length > next.housingCap) {
     next = { ...next, lobbyStress: clamp(next.lobbyStress + 12, 0, 100) };
   }
   return lobbyBeat(next);

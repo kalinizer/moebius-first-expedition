@@ -1,4 +1,4 @@
-import { CE } from "@/game/balance";
+import { CE, COMBAT_TUNING } from "@/game/balance";
 import type { ArrowResult, CombatUnit, GameSnapshot } from "@/game/types";
 
 function clone<T>(value: T): T {
@@ -26,7 +26,7 @@ export function withSlow(state: GameSnapshot, on: boolean): GameSnapshot {
       ...combat,
       slowMo: true,
       ce: combat.ce - CE.slowmoStart,
-      log: [...combat.log.slice(-11), "Tactical slow-mo. The heartbeat drops."],
+      log: [...combat.log.slice(-79), "Tactical slow-mo. The heartbeat drops."],
     },
   };
 }
@@ -46,7 +46,9 @@ export function withArrow(
 
   const ally = units.find((entry) => entry.heroId && entry.heroId === unit.bondedWith && entry.hp > 0);
   let tag: string | undefined;
-  if (unit.stress > 78 && unit.composure < 40) tag = "[Panicked]";
+  if (unit.panicked || (unit.stress > COMBAT_TUNING.panicStress && unit.composure < COMBAT_TUNING.panicComposure)) {
+    tag = "[Panicked]";
+  }
   else if (unit.loyalty < 32 && unit.composure > 58) tag = "[Distrusts Master]";
   else if (ally && ally.hp / ally.maxHp < 0.3) {
     const now = dist(unit.x, unit.y, ally.x, ally.y);
@@ -66,9 +68,10 @@ export function withArrow(
       notice: null,
       combat: {
         ...combat,
-        ce: combat.ce - CE.arrow,
+        // Refused orders stay free: the squad decides on its own, CE is untouched.
+        ce: tag ? combat.ce : combat.ce - CE.arrow,
         units: nextUnits,
-        log: [...combat.log.slice(-11), line],
+        log: [...combat.log.slice(-23), line],
       },
     },
     result: { ok: true, tag },
@@ -92,7 +95,7 @@ export function withRally(state: GameSnapshot, x: number, y: number): GameSnapsh
       ce: combat.ce - CE.rally,
       units,
       rally: { x, y, t: 6 },
-      log: [...combat.log.slice(-11), "Rally flare. Panic breaks in the ring."],
+      log: [...combat.log.slice(-79), "Rally flare. Panic breaks in the ring."],
     },
   };
 }
@@ -108,7 +111,7 @@ export function withEvacuate(state: GameSnapshot): GameSnapshot {
       ...combat,
       ce: combat.ce - CE.evacuate,
       portal: { x: 8, y: 50, t: 4 },
-      log: [...combat.log.slice(-11), "Evacuate. Four seconds. Anyone left is lost."],
+      log: [...combat.log.slice(-79), "Evacuate. Four seconds. Anyone left is lost."],
     },
   };
 }
@@ -119,7 +122,9 @@ export function withFocus(state: GameSnapshot, x: number, y: number): GameSnapsh
   if (combat.ce < 30) return { ...state, notice: "Not enough Command Energy." };
   const units = combat.units.map((unit) => {
     if (unit.side !== "hero" || unit.hp <= 0 || unit.structure) return unit;
-    if (unit.stress > 78 && unit.composure < 40) return { ...unit, refusal: "[Panicked]" };
+    if (unit.panicked || (unit.stress > COMBAT_TUNING.panicStress && unit.composure < COMBAT_TUNING.panicComposure)) {
+      return { ...unit, refusal: "[Panicked]" };
+    }
     return { ...unit, order: { x, y }, refusal: null };
   });
   return {
@@ -129,7 +134,7 @@ export function withFocus(state: GameSnapshot, x: number, y: number): GameSnapsh
       ...combat,
       ce: combat.ce - 30,
       units,
-      log: [...combat.log.slice(-11), "Focus fire. The squad shares one arrow."],
+      log: [...combat.log.slice(-79), "Focus fire. The squad shares one arrow."],
     },
   };
 }
@@ -148,6 +153,6 @@ export function withTonic(state: GameSnapshot): GameSnapshot {
     ...state,
     bag: { ...state.bag, tonics: state.bag.tonics - 1 },
     notice: null,
-    combat: { ...combat, units, log: [...combat.log.slice(-11), `Tonic on ${hurt.name}.`] },
+    combat: { ...combat, units, log: [...combat.log.slice(-79), `Tonic on ${hurt.name}.`] },
   };
 }

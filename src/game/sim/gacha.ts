@@ -16,8 +16,9 @@ export function pullBanner(
   free: boolean,
 ): { state: GameSnapshot; result: PullResult } {
   const living = state.heroes.filter((hero) => hero.alive).length;
-  if (living >= HOUSING_CAP) {
-    const reason = "Housing is full. Eight beds. Make room or bury someone.";
+  const cap = state.housingCap ?? HOUSING_CAP;
+  if (living >= cap) {
+    const reason = `Housing is full. ${cap} beds. Make room or bury someone.`;
     return { state: { ...state, notice: reason }, result: { ok: false, reason } };
   }
 

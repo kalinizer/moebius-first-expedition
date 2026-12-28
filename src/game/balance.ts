@@ -116,6 +116,91 @@ export const INJURY_POOL = [
 
 export const FLOOR_TIME = [0, 150, 160, 180] as const;
 
+/** Fixed combat step. Every simulation tick advances by exactly this much. */
+export const COMBAT_STEP = 1 / 60;
+
+/** Combat pacing and psychological tuning. Pure constants; the sim is deterministic. */
+export const COMBAT_TUNING = {
+  maxCatchUp: 0.25,
+  maxTicksPerCall: 60,
+  moveFactor: 1.5,
+  meleeCooldown: 0.7,
+  rangedCooldown: 0.85,
+  heavyBlowFrac: 0.04,
+  heavyBlowStress: 8,
+  hitStress: 1,
+  lowHpFrac: 0.35,
+  lowHpStressPerSec: 5,
+  lowHpSpikeStress: 6,
+  allyDeathStress: 6,
+  allyDeathSanity: 2,
+  allyDeathComposure: 5,
+  bondedDeathStress: 16,
+  bondedDeathSanity: 10,
+  bondedDeathComposure: 10,
+  terrorStress: 90,
+  terrorComposurePerSec: 2.5,
+  hitMemorySec: 1.2,
+  threatRange: 26,
+  outOfFireStressPerSec: 3,
+  calmComposurePerSec: 0.8,
+  rallyStressPerSec: 30,
+  rallySanityPerSec: 0.6,
+  rallyComposurePerSec: 1.5,
+  calmStressPerSec: 1.2,
+  calmSanityPerSec: 0.25,
+  improvisedAtkMult: 0.6,
+  improvisedStressPerSec: 1.5,
+  panicStress: 78,
+  panicComposure: 40,
+  panicReleaseStress: 58,
+  extractionGoldFactor: 0.5,
+  extractXpFactor: 0.6,
+  xpClearBase: 12,
+  xpPerFloor: 10,
+  xpBossBonus: 20,
+  injuryModerateHp: 0.7,
+  injuryHeavyHp: 0.35,
+  injuryLightChance: 0.3,
+  heroHpBase: 130,
+  heroHpStamina: 5.5,
+  heroHpStar: 16,
+  heroHpInjury: 14,
+  heroDefStamina: 0.6,
+  heroDefStar: 1.5,
+  heroSpeedBase: 7,
+  heroSpeedDex: 0.12,
+  meleeAtk: 1.35,
+  rangedAtk: 1.3,
+  magicAtk: 1.45,
+  supportAtk: 0.65,
+  defenseFactor: 0.4,
+  strikeVariance: 0.15,
+  dodgeChance: 0.16,
+  swordShieldMitigation: 0.88,
+  galeBonus: 1.15,
+  formulaBonus: 1.15,
+  intermediateSwordBonus: 1.12,
+  dragonSlayerBonus: 1.25,
+  pierceDefFactor: 0.4,
+} as const;
+
+export const OBJECTIVE_LABELS: Record<string, string> = {
+  annihilation: "Annihilation",
+  siege: "Siege Defense",
+  escort: "Escort",
+  infiltrate: "Infiltration",
+  subjugation: "Boss Subjugation",
+};
+
+/** Archetype-weighted, deterministic stat growth granted per level. */
+export const LEVEL_GROWTH: Record<"melee" | "ranged" | "magic" | "support", { strength: number; dexterity: number; intelligence: number; stamina: number }> = {
+  melee: { strength: 3, dexterity: 1, intelligence: 0, stamina: 2 },
+  ranged: { strength: 1, dexterity: 3, intelligence: 0, stamina: 1 },
+  magic: { strength: 0, dexterity: 1, intelligence: 3, stamina: 1 },
+  support: { strength: 1, dexterity: 1, intelligence: 2, stamina: 2 },
+};
+
 export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
   standard: "Standard",
   hardcore: "Hardcore",

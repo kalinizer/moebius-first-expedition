@@ -128,7 +128,11 @@ export const useGame = create<GameStore>((set, get) => ({
   hydrate: () => {
     const loaded = fromDisk();
     if (loaded) {
-      const caught = catchUp(normalize(loaded));
+      const base = normalize(loaded);
+      // A live raid resumes at its exact saved tick; never let offline lobby shifts
+      // advance the roster underneath a battle that is still in progress.
+      const midRaid = base.screen === "combat" && base.combat?.status === "live";
+      const caught = midRaid ? { ...base, lastSeen: Date.now() } : catchUp(base);
       toDisk(caught);
       set({ ...caught, ready: true });
     } else set({ ready: true });
@@ -139,7 +143,11 @@ export const useGame = create<GameStore>((set, get) => ({
   continueGame: () => {
     const loaded = fromDisk();
     if (!loaded) return false;
-    set({ ...loaded, ready: true });
+    const base = normalize(loaded);
+    const midRaid = base.screen === "combat" && base.combat?.status === "live";
+    const resumed = midRaid ? { ...base, lastSeen: Date.now() } : catchUp(base);
+    toDisk(resumed);
+    set({ ...resumed, ready: true });
     return true;
   },
   selectHero: (id: string | null) => {
@@ -203,8 +211,11 @@ export const useGame = create<GameStore>((set, get) => ({
   combatTick: (realDt: number) => {
     const state = snap(get());
     if (!state.combat || state.combat.status !== "live") return;
+    const beforeBucket = Math.floor((state.combat.elapsed ?? 0) * 2);
     const next = stepCombat(state, realDt);
-    if (next.screen !== "combat" || next.combat?.status !== "live") toDisk(next);
+    const afterBucket = next.combat ? Math.floor(next.combat.elapsed * 2) : beforeBucket;
+    // Persist mid-raid state at least twice per simulated second so a refresh resumes the fight.
+    if (next.screen !== "combat" || next.combat?.status !== "live" || afterBucket !== beforeBucket) toDisk(next);
     set({ ...next, ready: true });
   },
   setSlowMo: (on: boolean) => {

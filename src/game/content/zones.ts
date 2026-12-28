@@ -148,9 +148,10 @@ export function zoneFor(floor: number): ZoneDef {
   return ZONES.find((zone) => floor >= zone.from && floor <= zone.to) ?? ZONES[0]!;
 }
 
-const OBJECTIVES = ["annihilation", "siege", "escort", "infiltrate", "subjugation"] as const;
+const ROTATION = ["annihilation", "siege", "escort", "infiltrate"] as const;
 
-export function objectiveFor(floor: number): (typeof OBJECTIVES)[number] {
-  if (floor % 10 === 0) return "subjugation";
-  return OBJECTIVES[floor % 5] ?? "annihilation";
+export function objectiveFor(floor: number): (typeof ROTATION)[number] | "subjugation" {
+  const safe = Math.max(1, Math.floor(floor));
+  if (safe % 10 === 0) return "subjugation";
+  return ROTATION[(safe - 1) % ROTATION.length] ?? "annihilation";
 }

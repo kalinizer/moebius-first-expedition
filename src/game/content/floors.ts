@@ -42,7 +42,7 @@ export const FLOORS: FloorDef[] = [
   {
     floor: 3,
     title: "Chieftain's Stake",
-    objective: "boss",
+    objective: "subjugation",
     time: FLOOR_TIME[3],
     gold: 480,
     spawns: [
