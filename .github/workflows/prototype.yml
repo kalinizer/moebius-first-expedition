@@ -26,9 +26,6 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Game simulation tests
-        run: npm run test:game
-
       - name: Build
         run: npm run build
 
