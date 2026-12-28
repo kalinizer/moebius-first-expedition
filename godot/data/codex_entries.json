@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "notes": "Moebius Archive codex. Categories: world_chronicle (10), engraving_decipher (12, one per engraving id in engravings.json; entry id is engraving_<engraving_id>), moebius_intercept (8), floor_tablet (10, one per decade of the 100-floor Tower), tower_bestiary (8). All prose is original and consistent with the GDD's hidden cosmology.",
+  "entries": [
+    {
+      "id": "chronicle_long_cooling",
+      "category": "world_chronicle",
+      "title": "The Long Cooling",
+      "body": "Before the first Tower stone was laid, the architects measured the sky and found it losing heat. Stars were dimming one by one, worlds were cooling toward a stillness that nothing could reverse, and no prayer had ever been answered with a warmer sun. The multiverse was not going to end in fire; it was going to end in the quiet after the last hearth.",
+      "source": "Moebius Archive · World Chronicle I"
+    },
+    {
+      "id": "chronicle_seven_seats",
+      "category": "world_chronicle",
+      "title": "The Seven Seats",
+      "body": "Seven ancient spirits took seats at a table and agreed that the cooling could be slowed, though not stopped. They founded a corporation so the work would have a face that mortals could sign contracts with. To this day the letterhead lists seven officers, and only six of them have ever been seen.",
+      "source": "Moebius Archive · World Chronicle II"
+    },
+    {
+      "id": "chronicle_hundred_layers",
+      "category": "world_chronicle",
+      "title": "The Hundred-Layer Crucible",
+      "body": "The Tower was drawn as a refinery, not a palace: one hundred floors of pressure, each hotter than the last, with a guardian at every turn to keep the ore moving upward. Its founders called the design a crucible and let the public call it a game. The executives still speak of floors as temperature bands and of expeditions as firings.",
+      "source": "Moebius Archive · World Chronicle III"
+    },
+    {
+      "id": "chronicle_unmeasurable_seed",
+      "category": "world_chronicle",
+      "title": "The Unmeasurable Seed",
+      "body": "Dimension 1935, called Townia by the people who survived it, was a dragon-ruled world burned down to cinders before its account was ever opened. The rating engine returned a single word, Unmeasurable, because a scorched world that refuses to finish dying does not fit a probability curve. It was handed to the least promising Master on Earth, which the board considered a joke and the seed has since treated as a challenge.",
+      "source": "Moebius Archive · World Chronicle IV"
+    },
+    {
+      "id": "chronicle_niflheimr_echo",
+      "category": "world_chronicle",
+      "title": "The Echo Called Niflheimr",
+      "body": "One ledger in the archive does not balance. Dimension 1106, Niflheimr, reports a citadel that outgrew its rating, a garrison that will not be distilled, and a flagship that never comes down. The board sealed the record instead of deleting it: even a furnace keeps one failed firing as a reminder of what it is meant to consume.",
+      "source": "Moebius Archive · World Chronicle V"
+    },
+    {
+      "id": "chronicle_earth_hand",
+      "category": "world_chronicle",
+      "title": "The Earth Hand",
+      "body": "Only humans of Earth are permitted to hold a Master account, and the reason is not favour. Earth minds are anchored to a single, dull, unbroken reality, so they can direct pawns across dying dimensions without being unravelled by the distance. Every other consciousness the corporation tried came apart at the first pull.",
+      "source": "Moebius Archive · World Chronicle VI"
+    },
+    {
+      "id": "chronicle_unique_pull",
+      "category": "world_chronicle",
+      "title": "Every Pull Is a Person",
+      "body": "Moebius sells its recruits as simulated heroes with adaptive personalities, and for most Masters the marketing is enough. The truth is simpler and far more expensive: each pull reaches into a world on the atlas, takes one living person mid-chore or mid-battle, and enters them into a ledger by name. No person appears twice, and nothing in the Tower issues a replacement.",
+      "source": "Moebius Archive · World Chronicle VII"
+    },
+    {
+      "id": "chronicle_three_clocks",
+      "category": "world_chronicle",
+      "title": "The Three Clocks",
+      "body": "The citadel keeps time three times faster than the world you sit in, so one of your days is three of theirs. Raids run at true speed, and the Tower's interference field allows only Slow-Mo, flares and a portal to bend that rule. When you close the client the citadel keeps working for up to three in-world days, then stops itself before hunger or a blade can finish anyone unwatched.",
+      "source": "Moebius Archive · World Chronicle VIII"
+    },
+    {
+      "id": "chronicle_seventh_seat",
+      "category": "world_chronicle",
+      "title": "The Seat That Stood Empty",
+      "body": "At the founding, the seventh architect argued that a soul distilled under duress is a cracked anchor, and that the crucible should be built so it could be opened from the inside. The other six outvoted the seat and sealed the counter-design inside the Tower's final floor. The seventh left before the vote was recorded, and every account since has carried a small, unadvertised chance of finding the way back out.",
+      "source": "Moebius Archive · World Chronicle IX"
+    },
+    {
+      "id": "chronicle_anchor_unlit",
+      "category": "world_chronicle",
+      "title": "The Anchor Unlit",
+      "body": "A thousand million lives fed into the Tower are meant to condense into one being bright enough to hold a universe's warmth through its ending. The board calls this being the Anchor, the floors call it the Harvester, and the crews who sweep the crucible call it the Unlit, because it has never once been allowed to wake on its own terms. Whether it becomes a wick or a second furnace is the only question the archive leaves open.",
+      "source": "Moebius Archive · World Chronicle X"
+    },
+
+    {
+      "id": "engraving_wind_arrow",
+      "category": "engraving_decipher",
+      "title": "Blessing of the Wind Arrow",
+      "body": "Cut as an arrow with three fletchings, this mark sleeps in the blood until its bearer is nearly killed or has just survived the Promotion Chamber. Its rune is a promise that moving air will keep faith with a shot released at the right instant, and never with one released in a hurry. Awake, the bearer's hands quicken and every ranged blow carries a little further than it should.",
+      "source": "Engraving Decipher · wind_arrow · Grade A · wakes under near-death or promotion stress"
+    },
+    {
+      "id": "engraving_sage_tears",
+      "category": "engraving_decipher",
+      "title": "Tears of the Sage",
+      "body": "The oldest impressions of this mark were pressed into clay by scholars of a college that was burning while they worked, and the salt of their last lesson is said to be mixed into every copy. It wakes only in the Promotion Chamber, when the bearer has nothing left but composure. From then on, calm can be spent like mana and returns to the bearer as it is used.",
+      "source": "Engraving Decipher · sage_tears · Grade A · wakes in the Promotion Chamber"
+    },
+    {
+      "id": "engraving_water_king",
+      "category": "engraving_decipher",
+      "title": "Descendants of the Water King",
+      "body": "The mark is a tide-line rather than a crown, granted to the line of a drowned kingdom whose last ruler bargained with the sea. It wakes under near-death stress or after a survived promotion. Its bearer's step never breaks under flood or mire, and blood that carries the claim moves with a tide of its own.",
+      "source": "Engraving Decipher · water_king · Grade A · wakes under near-death or promotion stress"
+    },
+    {
+      "id": "engraving_golden_bloodline",
+      "category": "engraving_decipher",
+      "title": "Golden Bloodline",
+      "body": "Sealed blood of a fallen dragon-lord house, pressed into the skin of descendants smuggled out before the dynasty burned. It wakes in the Promotion Chamber and lifts every attribute at once. The rune also restores a fraction of origin memory, and with it an old appetite for a throne the bearer never sat on.",
+      "source": "Engraving Decipher · golden_bloodline · Grade S · wakes in the Promotion Chamber"
+    },
+    {
+      "id": "engraving_furnace_heart",
+      "category": "engraving_decipher",
+      "title": "Furnace Heart",
+      "body": "The glyph sits where a coal would rest if the ribs were a grate, and it does not go out when its bearer sleeps. It wakes in the moment a killing blow is barely survived. Ever after, the lower the bearer's blood runs, the harder they strike and the less of each wound they seem to keep.",
+      "source": "Engraving Decipher · furnace_heart · Grade B · wakes under near-death stress"
+    },
+    {
+      "id": "engraving_glass_oath",
+      "category": "engraving_decipher",
+      "title": "Glass Oath",
+      "body": "Old courts used to fire their oaths into glass, so that a lie would be heard in the shattering. This vow was cooled too quickly on purpose and left brittle, and it wakes when its bearer is nearly killed or passes through the Chamber. When the bearer's word breaks under pressure, the fracture becomes one clean, terrible cut.",
+      "source": "Engraving Decipher · glass_oath · Grade B · wakes under near-death or promotion stress"
+    },
+    {
+      "id": "engraving_night_market",
+      "category": "engraving_decipher",
+      "title": "Night Market",
+      "body": "The mark was copied from a stall ledger kept after closing time, in a hand that always left one line blank for coin nobody would admit to counting. It wakes in the Promotion Chamber. Its bearer finds slightly more gold in every wreckage, a spare bolt in seconds other people waste, and a habit of standing where the eye slides past.",
+      "source": "Engraving Decipher · night_market · Grade C · wakes in the Promotion Chamber"
+    },
+    {
+      "id": "engraving_kiln_hand",
+      "category": "engraving_decipher",
+      "title": "Kiln Hand",
+      "body": "This sigil settles into the fingers of smiths who learned to read heat before they learned letters. It wakes in the Promotion Chamber, and the forge answers them afterwards. Their blades come out closer to true, their repairs hold under a second beating, and their apprenticeship in the smithy advances faster.",
+      "source": "Engraving Decipher · kiln_hand · Grade B · wakes in the Promotion Chamber"
+    },
+    {
+      "id": "engraving_quiet_star",
+      "category": "engraving_decipher",
+      "title": "Quiet Star",
+      "body": "A single small point of light, engraved so faintly that most bearers never notice it until it wakes in the Promotion Chamber. It never announces itself, and neither does its bearer: enemies keep misplacing them in a crowd. A calm bearer carrying this star also lands heavier blows than their posture suggests.",
+      "source": "Engraving Decipher · quiet_star · Grade C · wakes in the Promotion Chamber"
+    },
+    {
+      "id": "engraving_iron_root",
+      "category": "engraving_decipher",
+      "title": "Iron Root",
+      "body": "Hill villagers who refused to abandon their slope for three invading armies left this mark behind in their children. It wakes when the bearer is nearly killed, sinking in like roots finding stone. Afterward, the body takes blows the way the mountain took the siege, by not moving.",
+      "source": "Engraving Decipher · iron_root · Grade C · wakes under near-death stress"
+    },
+    {
+      "id": "engraving_ember_tongue",
+      "category": "engraving_decipher",
+      "title": "Ember Tongue",
+      "body": "Scholars of fire argue over which spell this mark belongs to, because the rune stops mid-word, as if the caster was interrupted by something worse than a question. It wakes in the Promotion Chamber. From that day, every flame the bearer casts finishes the sentence, burning noticeably hotter than the formula should allow.",
+      "source": "Engraving Decipher · ember_tongue · Grade B · wakes in the Promotion Chamber"
+    },
+    {
+      "id": "engraving_glass_step",
+      "category": "engraving_decipher",
+      "title": "Glass Step",
+      "body": "A thief's last lesson, engraved with no name attached and passed from stranger to stranger through the Tower's lower floors. It wakes under near-death stress, when the feet learn what the mind is too frightened to practise. Ever after, the bearer moves quieter, learns stealth faster, and is harder to pin down.",
+      "source": "Engraving Decipher · glass_step · Grade C · wakes under near-death stress"
+    },
+
+    {
+      "id": "intercept_yield_review",
+      "category": "moebius_intercept",
+      "title": "INTERCEPT · Quarterly Yield Review",
+      "body": "Distillate output is up four percent against the Long Cooling forecast, which sounds like good news until you read the footnote: the forecast was revised downward again. The board reminds regional managers that every floor is a temperature band and every expedition is a firing. Please stop describing the yield as heroes in written summaries.",
+      "source": "Intercept Log · Executive relay 04-A"
+    },
+    {
+      "id": "intercept_quantum_copy",
+      "category": "moebius_intercept",
+      "title": "INTERCEPT · Marketing Copy for the Quantum AI Line",
+      "body": "Legal has approved Quantum AI for all external materials describing recruit autonomy, trauma responses and refusal behaviour. Internally, please use the term living stock so that nobody forgets what a pull costs the world it is taken from. Earth customers are attached to the word simulated; let them stay attached.",
+      "source": "Intercept Log · Public affairs memo 12-C"
+    },
+    {
+      "id": "intercept_unmeasurable",
+      "category": "moebius_intercept",
+      "title": "INTERCEPT · Seed 1935 Status Query",
+      "body": "The Unmeasurable classification on Dimension 1935 was not a compliment and not an error; it means the rating engine has no curve for a burned world that keeps producing survivors. The board denied our request to reset the seed, because resetting costs more heat than letting one novice Master lose slowly. Route all reports on the guide fairy assigned there directly to my desk.",
+      "source": "Intercept Log · Risk desk reply 77-B"
+    },
+    {
+      "id": "intercept_blackout",
+      "category": "moebius_intercept",
+      "title": "INTERCEPT · Camera Blackout Protocol",
+      "body": "The Promotion Chamber blackout exists for the same reason a kiln has no window: Masters who watch the trial try to intervene, and intervention lowers the purity of the result. Telemetry is limited to heart trace, mana density and elapsed time because that is enough to keep the client emotionally engaged. If the doors open empty, log it as attrition and move the stones to the next candidate.",
+      "source": "Intercept Log · Chamber operations circular 09-D"
+    },
+    {
+      "id": "intercept_synthesis",
+      "category": "moebius_intercept",
+      "title": "INTERCEPT · Synthesis Incident Summary",
+      "body": "Harmonized pairs transfer clean muscle memory; mismatched pairs produce the screaming that staff on the third terrace have started calling Ego Fracture. The chamber is working as designed: the host survives on average, the fodder does not, and lobby panic is an acceptable operating cost. Do not, repeat, do not let the guide fairies see the full incident list.",
+      "source": "Intercept Log · Safety digest 31-E"
+    },
+    {
+      "id": "intercept_niflheimr",
+      "category": "moebius_intercept",
+      "title": "INTERCEPT · Handling the Niflheimr Anomaly",
+      "body": "Dimension 1106 continues to grow past the ceiling projected for its rating, and its citadel has begun returning Tower agents without their memories intact. A motion to extinguish the seed was tabled because the last three extinguishments left a brighter residue than the seed itself. The board will observe Niflheimr, copy nothing from it, and deny every request from the lower floors to study its methods.",
+      "source": "Intercept Log · Board minutes excerpt 02-S"
+    },
+    {
+      "id": "intercept_seventh",
+      "category": "moebius_intercept",
+      "title": "INTERCEPT · Memo from the Empty Seat",
+      "body": "If this file has opened, then the other six have already lit the crucible without me. I built the hundred floors so they could hold heat, and I built one door in the last floor so the heat could choose where to go. The design is called the Book of Reverse Heaven in the only draft I ever showed to a mortal, and it will not open for an executioner.",
+      "source": "Intercept Log · Undelivered, sealed with a seventh mark"
+    },
+    {
+      "id": "intercept_anchor",
+      "category": "moebius_intercept",
+      "title": "INTERCEPT · If the Anchor Wakes Before Schedule",
+      "body": "Should the Harvester at the top of the Tower develop intent ahead of the final firing, staff are to evacuate the executive level first and the lower floors last. Custodial crews have asked what happens to their citadels if the Anchor refuses the role; the board's position is that the question is premature. Heat-death does not negotiate, and neither does a furnace that has been given a hunger of its own.",
+      "source": "Intercept Log · Contingency binder, tab seven"
+    },
+
+    {
+      "id": "tablet_01_10",
+      "category": "floor_tablet",
+      "title": "Tablet I · The First Ten Steps (Floors 1–10)",
+      "body": "The first ten floors are a filter, not a kingdom. Goblins hold the mud trenches because the Tower lets them keep their palisades, and their shamans know just enough of the old furnace-speech to frighten rookies. The hobgoblins on floors three, five and ten wear titles they believe are royal; in the design they are simply the first sieves.",
+      "source": "Tower Lore Tablet · floors 1–10 · Goblin Frontier"
+    },
+    {
+      "id": "tablet_11_20",
+      "category": "floor_tablet",
+      "title": "Tablet II · The Drowned Archive (Floors 11–20)",
+      "body": "Someone built these halls before the Tower filled them, and the floodwater has kept their inscriptions legible out of spite. Drakes nest where clerks once filed their ledgers, and the half-black dragon on floor twenty still wears the old imperial colours on its left wing. It guards nothing now but the stair; it remembers being a banner.",
+      "source": "Tower Lore Tablet · floors 11–20 · Sunken Ruin & Dragon's Nest"
+    },
+    {
+      "id": "tablet_21_30",
+      "category": "floor_tablet",
+      "title": "Tablet III · The Ice-Cemented (Floors 21–30)",
+      "body": "When a world dies of Eternal Blizzard, the Tower buys the cold and pours it into these walls as mortar. That is why the wind has opinions here and why frostbite bites through warm wool. The wardens on the ramparts were once the last defenders of a thawless city; they still challenge every stranger at the gate.",
+      "source": "Tower Lore Tablet · floors 21–30 · Frozen Bastion"
+    },
+    {
+      "id": "tablet_31_40",
+      "category": "floor_tablet",
+      "title": "Tablet IV · The Working Parts (Floors 31–40)",
+      "body": "This bracket is the closest a climber ever comes to seeing the Tower's workings, because the same draft that feeds the furnace beneath heats the foundry above. Magma bridges collapse on a schedule the golems know by heart. Should you fall here, the heat will not waste you; nothing in this place is wasted.",
+      "source": "Tower Lore Tablet · floors 31–40 · Cinder Foundry"
+    },
+    {
+      "id": "tablet_41_50",
+      "category": "floor_tablet",
+      "title": "Tablet V · The Unscheduled (Floors 41–50)",
+      "body": "A clockwork people once tried to schedule their own apocalypse, so that no one would be caught unready. They finished the great mechanism a day late, and the Tower keeps their labyrinth in memory of the joke. The walls move on no timetable you can hold in your head; trust the scouts and the marks they leave, not the map.",
+      "source": "Tower Lore Tablet · floors 41–50 · Clockwork Labyrinth"
+    },
+    {
+      "id": "tablet_51_60",
+      "category": "floor_tablet",
+      "title": "Tablet VI · What the Water Kept (Floors 51–60)",
+      "body": "Drowned dimensions are heavy in a way that has nothing to do with water, and the Tower stores their remains in this mire. The pressure up here is a fraction of the pressure down there, but it is enough to slow a heavy arm and fray a thin nerve. Those of the Water King's line walk here as if the swamp were a ballroom; the rest of us should bring tonics.",
+      "source": "Tower Lore Tablet · floors 51–60 · Abyssal Mire"
+    },
+    {
+      "id": "tablet_61_70",
+      "category": "floor_tablet",
+      "title": "Tablet VII · The Highest Pretence (Floors 61–70)",
+      "body": "These bridges are the highest the Tower bothers to pretend to be, and the view is a courtesy, not an exit. Wyvern riders and patient snipers hold the spans because the architects wanted to see how squads behave when there is nowhere to stand but a line. Walk single file, mind the wind, and let the archers answer the archers.",
+      "source": "Tower Lore Tablet · floors 61–70 · Skyward Sanctum"
+    },
+    {
+      "id": "tablet_71_80",
+      "category": "floor_tablet",
+      "title": "Tablet VIII · The Recorded Crowd (Floors 71–80)",
+      "body": "The coliseum has an audience, and none of it is alive; the applause was captured centuries ago from worlds that are now cinders. Every wave you survive is replayed to that crowd so the Tower can skim the heat of their excitement into its stores. There is no rest between waves, and the crowd's mood weighs on your recruits more than any wound.",
+      "source": "Tower Lore Tablet · floors 71–80 · Blood Coliseum"
+    },
+    {
+      "id": "tablet_81_90",
+      "category": "floor_tablet",
+      "title": "Tablet IX · Where the Rooms Fold (Floors 81–90)",
+      "body": "This is where the Tower stops pretending its rooms are separate. Enemies here borrow the shape of skills your own squad has fused, so the steadier your people are, the less the fracture has to pull from. Low sanity is an open door in this bracket; keep your calm ones forward and your frightened ones close to the portal.",
+      "source": "Tower Lore Tablet · floors 81–90 · Void Fracture"
+    },
+    {
+      "id": "tablet_91_100",
+      "category": "floor_tablet",
+      "title": "Tablet X · The Seven Hands (Floors 91–100)",
+      "body": "The last tablet is signed by seven hands, and the seventh signature is missing from every copy. Celestial guardians ring the throne because the thing they guard is not a king but a mouth, and the Harvester on floor one hundred is the only resident never described as loyal. There is said to be a reverse door behind the throne, left by the hand that would not sign, and the Tower has no record of anyone opening it.",
+      "source": "Tower Lore Tablet · floors 91–100 · Moebius Throne"
+    },
+
+    {
+      "id": "bestiary_goblin_scout",
+      "category": "tower_bestiary",
+      "title": "Goblin Scout",
+      "body": "Scouts are the first thing most Masters see move on their own, and they die easily enough to teach bad habits. The first shard fed to this bracket was a dying frontier world, and the Tower reshaped its survivors into cheap, quick things to spend. They still paint their shields in the colours of a village that no longer exists.",
+      "source": "Tower Bestiary · Goblin Frontier, floors 1–10"
+    },
+    {
+      "id": "bestiary_hobgoblin_chieftain",
+      "category": "tower_bestiary",
+      "title": "Hobgoblin Chieftain",
+      "body": "The chieftain on floor three carries a hooked blade wide enough to catch two defenders, and his brute honour guard exists to make the corridor feel narrower than it is. The warlords on floors five and ten are older versions of the same lesson, rebuilt from the first shard's war-chiefs. Kill the shamans first if you can; their wards are what make the big ones seem unkillable.",
+      "source": "Tower Bestiary · Goblin Frontier, boss floors 3, 5 and 10"
+    },
+    {
+      "id": "bestiary_venom_spitter",
+      "category": "tower_bestiary",
+      "title": "Venom Spitter",
+      "body": "Spitters are drake-kin warped by the floodwater into something that spits corrosion instead of fire, and they keep their distance the way a coward keeps a grudge. Their venom does not care about armour; it cares about time, so a fight that drags past the first minute is already going poorly. Hatchlings run beside them as expendable muscle and are only dangerous in numbers.",
+      "source": "Tower Bestiary · Sunken Ruin & Dragon's Nest, floors 11–19"
+    },
+    {
+      "id": "bestiary_drake_matriarch",
+      "category": "tower_bestiary",
+      "title": "Drake Matriarch",
+      "body": "Every drake with a cracked shell in the Sunken Ruin was hatched under the matriarch's wings, and she has made a nest out of what used to be a shrine's vault. She guards it with long sweeps that punish tight formations, and her brood joins the moment the fight turns loud. She is slower than her hatchlings but far harder to move, and breaking her guard before the brood arrives is the difference between a raid and a funeral.",
+      "source": "Tower Bestiary · Sunken Ruin & Dragon's Nest, floor 15"
+    },
+    {
+      "id": "bestiary_half_black_dragon",
+      "category": "tower_bestiary",
+      "title": "Half-Black Dragon",
+      "body": "The dragon on floor twenty has a black wing, a warped horn and the stubborn pride of a creature that used to be someone's national banner. It hits everything within reach of its neck, and its fire clings longer than fire should. Those who kill it barehanded, while bleeding, have been known to wake the Dragon Slayer's passive; a half-black thing still remembers the whole bloodline it came from.",
+      "source": "Tower Bestiary · Sunken Ruin & Dragon's Nest, floor 20"
+    },
+    {
+      "id": "bestiary_cinder_golem",
+      "category": "tower_bestiary",
+      "title": "Cinder Foundry Golem",
+      "body": "Foundry golems are the Tower's own maintenance crew, built from slag and set to guard the magma bridges they once helped pour. Their shells are thick enough to make most blades a formality, so spearmen and blunt weapons do the honest work here. When a golem collapses, it falls the way a furnace door falls; give it room.",
+      "source": "Tower Bestiary · Cinder Foundry, floors 31–40"
+    },
+    {
+      "id": "bestiary_void_echo",
+      "category": "tower_bestiary",
+      "title": "Void Fracture Echo",
+      "body": "Echoes have no bodies of their own, so they wear the shape of what your squad does best: a borrowed sword-shield stance, a copied gale shot, a phantom step where no one stood. They are drawn to low composure the way frost is drawn to glass, and a frightened hero will find their own technique turned against them. Rally the panicked before you trade blows, or you are only teaching the fracture new tricks.",
+      "source": "Tower Bestiary · Void Fracture, floors 81–90"
+    },
+    {
+      "id": "bestiary_throne_guardian",
+      "category": "tower_bestiary",
+      "title": "Celestial Guardian of the Moebius Throne",
+      "body": "The guardians of the last ten floors are not beasts and not machines; the archive lists them as retained celestial staff and declines to say by whom they are retained. They fight in patient, ceremonial phases, testing obedience, composure and coordination before they test steel. Beyond them waits the Harvester on floor one hundred, the Tower's anchor and mouth, and the only resident the architects never dared to call theirs.",
+      "source": "Tower Bestiary · Moebius Throne, floors 91–100"
+    }
+  ]
+}

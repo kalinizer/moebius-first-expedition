@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "injuries": [
+    {
+      "id": "fractured_rib",
+      "name": "Fractured Rib",
+      "description": "A rib cracked and never set straight. Every deep breath and every shield-bash serves as a reminder.",
+      "hp_penalty": 14,
+      "heal_shifts": 6,
+      "combat_tags": ["heavy_blow_vulnerable", "stamina_drain", "short_breath"],
+      "source_tags": ["heavy_wound", "defeat", "boss_cleave"]
+    },
+    {
+      "id": "maimed_sword_arm",
+      "name": "Maimed Sword-Arm",
+      "description": "The weapon arm was opened to the bone and healed tight. The grip still answers, but the reach and the strength behind it are gone.",
+      "hp_penalty": 14,
+      "heal_shifts": 8,
+      "combat_tags": ["weapon_damage_penalty", "durability_drain", "melee_risk"],
+      "source_tags": ["heavy_wound", "boss_cleave", "defeat"]
+    },
+    {
+      "id": "mana_burn",
+      "name": "Mana Burn",
+      "description": "Raw mana scorched the channels from wrist to shoulder. Spells still come, but they cost more and leave the hands shaking.",
+      "hp_penalty": 14,
+      "heal_shifts": 5,
+      "combat_tags": ["mana_regen_penalty", "spell_backlash", "composure_drain"],
+      "source_tags": ["heavy_wound", "magic", "trap"]
+    },
+    {
+      "id": "concussion",
+      "name": "Concussion",
+      "description": "A blow to the helm rattled the thoughts loose. Light and sound arrive too loud, and orders take a heartbeat longer to land.",
+      "hp_penalty": 14,
+      "heal_shifts": 7,
+      "combat_tags": ["accuracy_penalty", "refusal_risk", "composure_drain"],
+      "source_tags": ["heavy_wound", "defeat", "boss_cleave"]
+    },
+    {
+      "id": "deep_laceration",
+      "name": "Deep Laceration",
+      "description": "A long cut that closed badly. It reopens under strain and bleeds through the field dressing.",
+      "hp_penalty": 14,
+      "heal_shifts": 5,
+      "combat_tags": ["bleed", "healing_penalty", "stamina_drain"],
+      "source_tags": ["light_wound", "heavy_wound", "trap"]
+    },
+    {
+      "id": "sprained_knee",
+      "name": "Sprained Knee",
+      "description": "The knee buckled on a bad step and took the ligament with it. The leg holds weight, but not speed, and not for long.",
+      "hp_penalty": 14,
+      "heal_shifts": 4,
+      "combat_tags": ["speed_penalty", "evasion_penalty", "knockdown_risk"],
+      "source_tags": ["light_wound", "defeat", "hazard"]
+    },
+    {
+      "id": "frostbitten_fingers",
+      "name": "Frostbitten Fingers",
+      "description": "The fingertips went grey in the cold and never wholly thawed. Fine grip work, steady aim and delicate casting all suffer for it.",
+      "hp_penalty": 14,
+      "heal_shifts": 6,
+      "combat_tags": ["accuracy_penalty", "casting_penalty", "crafting_penalty"],
+      "source_tags": ["light_wound", "hazard", "trap"]
+    },
+    {
+      "id": "rift_scar",
+      "name": "Rift Scar",
+      "description": "A hairline seam in the skin where a spatial rift closed over the bearer. It aches before warped floors and leaks pale light in the dark.",
+      "hp_penalty": 14,
+      "heal_shifts": 9,
+      "combat_tags": ["evasion_penalty", "reality_hazard_vulnerable", "sanity_drain"],
+      "source_tags": ["heavy_wound", "boss_cleave", "hazard"]
+    }
+  ]
+}

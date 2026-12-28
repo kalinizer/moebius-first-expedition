@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "notes": "Guide Fairy Iselle copy. onboarding: six sequential cards in order (levy, summoning plaza, training shift, floors 1–3, synthesis warning, promotion blackout + memorial); each body addresses the player directly as Master. alerts: short lines per event key. Placeholders: {hero} = recruit display name (high_stress, promotion_success, promotion_death, synthesis, memorial); {count} = integer (boss_floor: floor number; levy: living roster size after the levy). All other alert lines contain no placeholders.",
+  "onboarding": [
+    {
+      "title": "01 · THE LEVY",
+      "body": "Master, the Moebius client is open and your first five recruits are already standing in the Lower Courtyard. The Levy is not a summon and I will not dress it up as one: five people were pulled from worlds that were ending, handed ragged tools and a bunk, and pointed at your Tower. They are alive, they are yours, and none of them can be replaced. I am Iselle. I keep the ledger honest, even when the honest number is unkind."
+    },
+    {
+      "title": "02 · THE SUMMONING PLAZA",
+      "body": "When the roster thins, the Summoning Plaza sells two banners: Normal for 1,000 gold, Advanced for 500 gems. Each pull is one unique living person, with no duplicates and no second copy of anyone you lose. Your Rookie Barracks start with eight beds, Master; when the beds are full the Plaza refuses new arrivals, so expand the barracks before you blame the queue."
+    },
+    {
+      "title": "03 · THE TRAINING SHIFT",
+      "body": "Press SHIFT and the citadel runs without you for eight in-world hours of drills, meals, rest and small arguments in the yard. Recruits assigned to the Training Yard build weapon proficiency by swinging; the Mess Hall turns gold and rations into stamina, and hungry or exhausted people learn slowly. Three in-world days pass for every one of yours, Master, so spend your attention where the ledger cannot. I will flag anything that spoils."
+    },
+    {
+      "title": "04 · FLOORS ONE TO THREE",
+      "body": "Deploy up to five recruits to the Goblin Frontier, Master. Floors 1 and 2 are skirmishes against scouts, archers and a shaman; Floor 3 is the Hobgoblin Chieftain, whose hooked blade catches everyone in front of him, so keep your guard up and your mages back. Once a battle begins the squad acts for itself, and you command only through the Interference Force: drag for Slow-Mo and an arrow (25 CE), tap the ground for a Rally Flare (40 CE), and hold 80 CE for Emergency Evacuate. If a hero refuses you, read the tag they show; it will tell you whether they are panicked, distrustful, or protecting someone, and shouting at the screen changes none of those."
+    },
+    {
+      "title": "05 · THE SYNTHESIS WARNING",
+      "body": "The Synthesis Chamber is open, Master, and I am obliged to say plainly what it does to your roster. One recruit is fed to another: the host takes 45 percent of the fodder's attributes and one skill the fodder practised, and the fodder is erased, not slain in battle but struck from every roll. The host loses sanity, lobby stress climbs across all three terraces, and the survivors remember who gave the order. Use it when a wall will not break any other way, Master; do not let it become a habit."
+    },
+    {
+      "title": "06 · PROMOTION, BLACKOUT, AND THE MEMORIAL",
+      "body": "A recruit at their level and skill cap may enter the Promotion Chamber with Attribute Stones. For about eight and a half seconds the camera goes dark, and I can offer you only a heart trace, a mana reading, and my best guess at what they are facing in there. If the doors open with a recruit inside, they rise a star, recover part of their origin memory and wake the engraving they carried dormant; if the doors open empty, I bring what gear survived to the Memorial Archive, where each relic eases the citadel's grief a little. Nothing brings them back, Master. I will wait with you at the door either way."
+    }
+  ],
+  "alerts": {
+    "low_housing": [
+      "Master, the Rookie Barracks are past comfortable and heading for crowded.",
+      "Overflowing beds sour into resentment, and resentful recruits refuse to deploy.",
+      "Expand the barracks or decide who stays on the Lower Courtyard; the ledger hates a wait-and-see."
+    ],
+    "hunger": [
+      "The Mess Hall is running thin, Master — some of the roster went to bed hungry.",
+      "Hungry recruits lose stamina, train badly and remember that you were told.",
+      "Gold spent on rations now is cheaper than a funeral later."
+    ],
+    "high_stress": [
+      "Lobby stress is climbing, Master. I can hear it in the courtyard.",
+      "{hero} is close to breaking, and fear travels faster than loyalty.",
+      "A gift, a rest shift, a rally flare, or a duel to clear the air — anything but pretending it will pass."
+    ],
+    "boss_floor": [
+      "Floor {count} is a boss floor, Master. The guardian hits everything in front of it and telegraphs the heavy blows.",
+      "Pull the front line back when the wind-up starts, and keep 80 CE in reserve for the portal.",
+      "If the squad refuses an order, read the tag before you repeat it."
+    ],
+    "promotion_success": [
+      "{hero} walked out of the blackout on their own two feet — one star higher, and awake to something they used to be.",
+      "The engraving took, and their origin memory came back in pieces; do not be surprised if they look at you differently now.",
+      "I logged every heartbeat of the trial, Master. The chamber is dark again and waiting."
+    ],
+    "promotion_death": [
+      "Master — the doors opened, and {hero} did not come out.",
+      "I have brought what gear survived to the Memorial Archive. The chamber is sealed until you choose who to send next.",
+      "There was no way for me to open those doors sooner. I checked."
+    ],
+    "levy": [
+      "The roster is down to {count}, Master, and the coffers cannot buy a replacement.",
+      "I have invoked the Emergency Desperate Levy: one civilian, free of charge, low of loyalty, alive.",
+      "It is a floor beneath your feet, not a strategy. Please do not build on it."
+    ],
+    "synthesis": [
+      "{hero} was consumed in the Synthesis Chamber. The ledger has been rewritten; the person has not.",
+      "The host is stronger and less steady, and the whole lobby felt it happen.",
+      "I have removed the name from the roster. I would rather have removed it from the plan."
+    ],
+    "memorial": [
+      "The Memorial Archive has received what {hero} carried, Master. Each relic kept there eases the citadel's grief a little.",
+      "A name carved in the archive is not the same as a person remembered — but it is what the living can hold.",
+      "The living will walk past that plaque on every shift. Let them."
+    ],
+    "ecg_blackout": [
+      "Camera blackout in the Promotion Chamber. I have no eyes inside, Master — only this trace.",
+      "The heart line is spiking and mana density is climbing. Whatever the trial is showing them, it is real to them.",
+      "Keep watching the trace. I will tell you the moment the doors decide."
+    ]
+  }
+}

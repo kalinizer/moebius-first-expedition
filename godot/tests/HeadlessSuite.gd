@@ -35,8 +35,8 @@ func _run() -> void:
 			suites_skipped += 1
 			continue
 		var script: GDScript = load(path) as GDScript
-		if script == null:
-			print("\n[suite] FAILED TO LOAD: %s" % path)
+		if script == null or not script.can_instantiate():
+			print("\n[suite] FAILED TO LOAD (compile error or missing script): %s" % path)
 			total_failed += 1
 			continue
 		var suite: Variant = script.new()

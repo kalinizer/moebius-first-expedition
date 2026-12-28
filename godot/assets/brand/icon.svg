@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="mb-title mb-desc">
+  <title id="mb-title">Moebius: First Expedition</title>
+  <desc id="mb-desc">A cyan Moebius band loops around a three-terrace ice-white tower crowned by a single gold star, on an obsidian slate plate.</desc>
+  <defs>
+    <!-- Moebius band, front face -->
+    <linearGradient id="mb-cyan" x1="14" y1="17" x2="50" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7FD9FD"/>
+      <stop offset="0.45" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#22A7E6"/>
+    </linearGradient>
+    <!-- Three-terrace tower silhouette -->
+    <linearGradient id="mb-tower" x1="32" y1="16.6" x2="32" y2="47.6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#E6EFF9"/>
+      <stop offset="1" stop-color="#BCD0E6"/>
+    </linearGradient>
+    <!-- Single star -->
+    <linearGradient id="mb-gold" x1="27" y1="7" x2="38" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE9A6"/>
+      <stop offset="0.5" stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <radialGradient id="mb-halo" cx="32" cy="34" r="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="0.6" stop-color="#38BDF8" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mb-starglow" cx="32" cy="13.6" r="13" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBBF24" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="mb-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+  </defs>
+
+  <!-- Obsidian slate plate + 1px hairline rim -->
+  <rect width="64" height="64" rx="14" fill="#0E1218"/>
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="12.9" fill="none" stroke="#2B3544" stroke-width="1.5"/>
+  <circle cx="32" cy="34" r="27" fill="url(#mb-halo)"/>
+
+  <!-- Moebius band: one loop, half-twisted. Dark arc = back face (bottom), bright arc overlaps it. -->
+  <path d="M 21.91 51.62 A 17.6 17.6 0 1 1 42.09 51.62" fill="none" stroke="#38BDF8" stroke-width="9.4" stroke-linecap="butt" opacity="0.38" filter="url(#mb-blur)"/>
+  <path d="M 42.09 51.62 A 17.6 17.6 0 0 1 21.91 51.62" fill="none" stroke="#1B86C4" stroke-width="6" stroke-linecap="butt"/>
+  <path d="M 21.91 51.62 A 17.6 17.6 0 1 1 42.09 51.62" fill="none" stroke="url(#mb-cyan)" stroke-width="6" stroke-linecap="butt"/>
+  <path d="M 14.79 28.81 A 19.15 19.15 0 0 1 49.21 28.81" fill="none" stroke="#D2F1FF" stroke-width="0.95" stroke-linecap="butt" opacity="0.9"/>
+
+  <!-- Three-terrace tower: Lower Courtyard, Middle Terrace, High Keep + spire -->
+  <path d="M 21.5 47.6 L 21.5 41.4 L 24.8 41.4 L 24.8 35.8 L 28 35.8 L 28 30.2 L 30.3 30.2 L 32 16.6 L 33.7 30.2 L 36 30.2 L 36 35.8 L 39.2 35.8 L 39.2 41.4 L 42.5 41.4 L 42.5 47.6 Z" fill="url(#mb-tower)" stroke="url(#mb-tower)" stroke-width="0.5" stroke-linejoin="round"/>
+  <rect x="25" y="43.5" width="1.8" height="2.6" rx="0.55" fill="#34D399"/>
+  <rect x="30.7" y="43.2" width="2.6" height="4.4" rx="0.9" fill="#0E1218"/>
+  <rect x="37.2" y="43.5" width="1.8" height="2.6" rx="0.55" fill="#A78BFA"/>
+  <rect x="27.3" y="37.6" width="1.5" height="2.1" rx="0.4" fill="#0E1218" opacity="0.7"/>
+  <rect x="31.25" y="37.6" width="1.5" height="2.1" rx="0.4" fill="#38BDF8"/>
+  <rect x="35.2" y="37.6" width="1.5" height="2.1" rx="0.4" fill="#0E1218" opacity="0.7"/>
+  <rect x="31.25" y="32.2" width="1.5" height="2.2" rx="0.5" fill="#0E1218" opacity="0.8"/>
+
+  <!-- Single Starlight Gold star crowning the spire -->
+  <circle cx="32" cy="13.6" r="13" fill="url(#mb-starglow)"/>
+  <path d="M 32 4.3 Q 32.19 4.49 41.3 13.6 Q 32.19 22.71 32 22.9 Q 31.81 22.71 22.7 13.6 Q 31.81 4.49 32 4.3 Z" fill="#0E1218"/>
+  <path d="M 32 5.4 Q 32.16 5.56 40.2 13.6 Q 32.16 21.64 32 21.8 Q 31.84 21.64 23.8 13.6 Q 31.84 5.56 32 5.4 Z" fill="url(#mb-gold)"/>
+</svg>

@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "catastrophes": [
+    {
+      "id": "abyssal_rift",
+      "name": "Abyssal Rift",
+      "description": "A seam of black water opened beneath the world's roots and swallowed the lowlands whole. Those who climbed out still carry the pressure of the deep in their ears, and it steadies them when the Mire presses in.",
+      "hazard_affinity": "abyssal_pressure",
+      "stress_resist_bonus": 0.15
+    },
+    {
+      "id": "dragon_civil_war",
+      "name": "Dragon Civil War",
+      "description": "The great houses turned flame on one another until the skies rained ash and the thrones were cinders. Survivors learned to walk through dragonfire without flinching; the Foundry's heat feels almost like home.",
+      "hazard_affinity": "magma",
+      "stress_resist_bonus": 0.15
+    },
+    {
+      "id": "eternal_blizzard",
+      "name": "Eternal Blizzard",
+      "description": "The snow came one winter and never left, burying cities under a slow white tide. A child of that cold reads the wind before it screams and wraps it around themselves like a second coat.",
+      "hazard_affinity": "blizzard",
+      "stress_resist_bonus": 0.15
+    },
+    {
+      "id": "clockwork_plague",
+      "name": "Clockwork Plague",
+      "description": "A clockwork contagion rewound flesh and masonry hour by hour, sorting the living into gears. Those who escaped its tick count every turning corridor and keep calm when the Labyrinth rearranges itself.",
+      "hazard_affinity": "shifting_walls",
+      "stress_resist_bonus": 0.15
+    },
+    {
+      "id": "mana_drought",
+      "name": "Mana Drought",
+      "description": "The wells of mana failed one by one until spells cost breath and blood. A survivor knows what desperate crowds do when the power runs out, and does not flinch when the Coliseum roars.",
+      "hazard_affinity": "crowd_frenzy",
+      "stress_resist_bonus": 0.15
+    },
+    {
+      "id": "celestial_harvest",
+      "name": "Celestial Harvest",
+      "description": "Once a generation the sky lowers its sickles and reaps what the world has planted. A survivor of that light knows the weight of being watched by something above and keeps their nerve under the Throne's guardians.",
+      "hazard_affinity": "celestial_guardians",
+      "stress_resist_bonus": 0.15
+    }
+  ],
+  "magics": [
+    {
+      "id": "mana_circuits",
+      "name": "Mana Circuits",
+      "description": "Mana is drawn through etched channels along skin and bone, routed like current through a loom. Adepts store, loan and overload power, but a cut circuit burns as it fails."
+    },
+    {
+      "id": "aura_breathing",
+      "name": "Aura Breathing",
+      "description": "The body is a bellows; each breath draws the world's aura in and folds it into muscle and voice. Masters can steady a panicking ally with one shared exhalation, though the art withers in a sealed room."
+    },
+    {
+      "id": "spirit_pacts",
+      "name": "Spirit Pacts",
+      "description": "Power is borrowed, never owned. A pact-bearer bargains with a named spirit for specific favors and pays in memory, luck or blood; the spirit always collects."
+    },
+    {
+      "id": "runic_alchemy",
+      "name": "Runic Alchemy",
+      "description": "Meaning is carved into matter until matter agrees to change. Practitioners grind reagents and heat sigils to bind effects into tools, doors and tonics that keep working long after the caster has gone."
+    },
+    {
+      "id": "bloodline_arts",
+      "name": "Bloodline Arts",
+      "description": "Inherited memory lives in the blood and answers when called. Techniques pass whole from ancestor to heir, skipping years of training, but an awakened lineage also carries old grudges and older debts."
+    },
+    {
+      "id": "spatial_rifts",
+      "name": "Spatial Rifts",
+      "description": "Distance is treated as a suggestion. Adepts fold a room along its seams, step between two places that share a color, and cut short paths through the air; the rifts they leave behind do not always close."
+    }
+  ],
+  "pigments": [
+    {
+      "id": "ash",
+      "name": "ash",
+      "hex": ["#c4a484", "#4a3b32", "#6b7280", "#d6d3d1", "#8a6a52", "#2e343d"]
+    },
+    {
+      "id": "frost",
+      "name": "frost",
+      "hex": ["#e7d3c4", "#dbeafe", "#38bdf8", "#94a3b8", "#f8fafc", "#1e3a5f"]
+    },
+    {
+      "id": "ochre",
+      "name": "ochre",
+      "hex": ["#d4a574", "#7c4a1e", "#b45309", "#fbbf24", "#fde68a", "#5c2e12"]
+    },
+    {
+      "id": "ink",
+      "name": "ink",
+      "hex": ["#8d6e63", "#111827", "#1f2937", "#a78bfa", "#c4b5fd", "#0b0f17"]
+    },
+    {
+      "id": "bone",
+      "name": "bone",
+      "hex": ["#f3e5d0", "#e7e5e4", "#d6d3d1", "#f43f5e", "#9f1239", "#78716c"]
+    },
+    {
+      "id": "moss",
+      "name": "moss",
+      "hex": ["#c4b39a", "#3f6212", "#4d7c0f", "#34d399", "#a3e635", "#1a2e12"]
+    }
+  ],
+  "factions": [
+    {
+      "id": "loyalist",
+      "name": "Loyalist",
+      "motto": "An oath outlives the crown it was sworn to."
+    },
+    {
+      "id": "rebel",
+      "name": "Rebel",
+      "motto": "The Tower takes. We take it back."
+    },
+    {
+      "id": "exile",
+      "name": "Exile",
+      "motto": "No banner owns us; no grave holds us."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "gifts": [
+    {
+      "id": "ration_cask",
+      "name": "Warm Ration Cask",
+      "cost": 200,
+      "currency": "gold",
+      "loyalty": 4,
+      "stress": -8,
+      "personality": "Glutton",
+      "blurb": "A sealed cask of thick stew and fresh bread. It asks nothing of the eater but that they slow down and finish it."
+    },
+    {
+      "id": "drill_oil",
+      "name": "Yard Drill Oil",
+      "cost": 450,
+      "currency": "gold",
+      "loyalty": 8,
+      "stress": -6,
+      "personality": "Martial",
+      "blurb": "Juniper oil, a whetstone and a strip of grip-cloth. Kit for someone who measures affection in drills survived."
+    },
+    {
+      "id": "ledger_kit",
+      "name": "Archive Ledger Kit",
+      "cost": 800,
+      "currency": "gold",
+      "loyalty": 12,
+      "stress": -10,
+      "personality": "Scholarly",
+      "blurb": "Ruled paper, iron-gall ink and a lamp that does not smoke. For the recruit who needs the record orderly before the world can be."
+    },
+    {
+      "id": "field_clasp",
+      "name": "Vanguard Field Clasp",
+      "cost": 80,
+      "currency": "gems",
+      "loyalty": 16,
+      "stress": -14,
+      "personality": "Pragmatic",
+      "blurb": "A cut stone in a brass clasp, earned rather than promised. The wearer knows exactly what it cost and what it is worth."
+    },
+    {
+      "id": "menders_salve",
+      "name": "Mender's Salve Tin",
+      "cost": 120,
+      "currency": "gold",
+      "loyalty": 3,
+      "stress": -5,
+      "personality": "Merciful",
+      "blurb": "Honey-salve, clean linen and a needle kept in a tin. A gift for the ones who bind everyone else's wounds before their own."
+    },
+    {
+      "id": "starlight_locket",
+      "name": "Starlight Locket",
+      "cost": 120,
+      "currency": "gems",
+      "loyalty": 20,
+      "stress": -18,
+      "personality": "Devout",
+      "blurb": "A shard of dawn-glass set in a worn silver locket. It holds one steady point of light, a small answer to the dark between floors."
+    }
+  ]
+}

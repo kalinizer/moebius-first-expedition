@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "doctrines": [
+    "P2W Tyrant",
+    "Synthesis Grinder",
+    "1★ Purist",
+    "Tactician",
+    "Cautious Veteran",
+    "Whale Synthesis Abuser"
+  ],
+  "emblems": [
+    "Gilded Serpent",
+    "Broken Crown",
+    "Three-Fold Sun",
+    "Iron Lattice",
+    "Ashen Wing",
+    "Twin Comet",
+    "Silent Bell",
+    "Crimson Gate"
+  ],
+  "rivals": [
+    {
+      "rival_id": "R01",
+      "name": "Bram Kestrel",
+      "emblem": "Silent Bell",
+      "doctrine": "Cautious Veteran",
+      "renown": 420,
+      "tagline": "Ten years in the Tower and not one funeral."
+    },
+    {
+      "rival_id": "R02",
+      "name": "Nera Vosk",
+      "emblem": "Iron Lattice",
+      "doctrine": "Synthesis Grinder",
+      "renown": 610,
+      "tagline": "Every weak recruit is fuel for a stronger one."
+    },
+    {
+      "rival_id": "R03",
+      "name": "Mira Solvane",
+      "emblem": "Three-Fold Sun",
+      "doctrine": "1★ Purist",
+      "renown": 780,
+      "tagline": "A star on the banner is a debt; a star earned in the yard is an asset."
+    },
+    {
+      "rival_id": "R04",
+      "name": "Bastian Vhorr",
+      "emblem": "Gilded Serpent",
+      "doctrine": "P2W Tyrant",
+      "renown": 940,
+      "tagline": "Why train a peasant when the banner sells a champion?"
+    },
+    {
+      "rival_id": "R05",
+      "name": "Cass Serrin",
+      "emblem": "Twin Comet",
+      "doctrine": "Tactician",
+      "renown": 1120,
+      "tagline": "The fight is decided before the first arrow flies."
+    },
+    {
+      "rival_id": "R06",
+      "name": "Lucian Marrow",
+      "emblem": "Broken Crown",
+      "doctrine": "Whale Synthesis Abuser",
+      "renown": 1340,
+      "tagline": "I bought the whole banner. The banner is now lunch."
+    },
+    {
+      "rival_id": "R07",
+      "name": "Maren Ashby",
+      "emblem": "Ashen Wing",
+      "doctrine": "Cautious Veteran",
+      "renown": 1580,
+      "tagline": "Rations first, banners second, glory never."
+    },
+    {
+      "rival_id": "R08",
+      "name": "Ferrin Oakhand",
+      "emblem": "Crimson Gate",
+      "doctrine": "1★ Purist",
+      "renown": 1800,
+      "tagline": "Give me farmers with calluses and ten years."
+    },
+    {
+      "rival_id": "R09",
+      "name": "Ophira Szant",
+      "emblem": "Three-Fold Sun",
+      "doctrine": "P2W Tyrant",
+      "renown": 2050,
+      "tagline": "Every rival has a price. I simply pay it first."
+    },
+    {
+      "rival_id": "R10",
+      "name": "Tullia Morn",
+      "emblem": "Iron Lattice",
+      "doctrine": "Tactician",
+      "renown": 2320,
+      "tagline": "Every floor is a board; every hero, a piece with a name."
+    },
+    {
+      "rival_id": "R11",
+      "name": "Cormac Dray",
+      "emblem": "Ashen Wing",
+      "doctrine": "Synthesis Grinder",
+      "renown": 2610,
+      "tagline": "I do not lose heroes. I reinvest them."
+    },
+    {
+      "rival_id": "R12",
+      "name": "Pella Vint",
+      "emblem": "Twin Comet",
+      "doctrine": "Whale Synthesis Abuser",
+      "renown": 2900,
+      "tagline": "A hundred fodder, one survivor, zero regrets."
+    },
+    {
+      "rival_id": "R13",
+      "name": "Odo Wren",
+      "emblem": "Crimson Gate",
+      "doctrine": "Cautious Veteran",
+      "renown": 3180,
+      "tagline": "I clear a floor three times before I call it mine."
+    },
+    {
+      "rival_id": "R14",
+      "name": "Sister Halcyon",
+      "emblem": "Silent Bell",
+      "doctrine": "1★ Purist",
+      "renown": 3450,
+      "tagline": "The lowest pull carries the highest ceiling."
+    },
+    {
+      "rival_id": "R15",
+      "name": "Gorren Halwick",
+      "emblem": "Gilded Serpent",
+      "doctrine": "P2W Tyrant",
+      "renown": 3720,
+      "tagline": "My roster was delivered, not earned."
+    },
+    {
+      "rival_id": "R16",
+      "name": "Emeric Vaal",
+      "emblem": "Silent Bell",
+      "doctrine": "Tactician",
+      "renown": 4010,
+      "tagline": "I win in the waypoints, not the wounds."
+    },
+    {
+      "rival_id": "R17",
+      "name": "Wen Sable",
+      "emblem": "Gilded Serpent",
+      "doctrine": "Synthesis Grinder",
+      "renown": 4290,
+      "tagline": "Forty names in the ledger, one name on the board."
+    },
+    {
+      "rival_id": "R18",
+      "name": "Harrow Kade",
+      "emblem": "Three-Fold Sun",
+      "doctrine": "Whale Synthesis Abuser",
+      "renown": 4530,
+      "tagline": "Why stop at one synthesis? The altar is a production line."
+    },
+    {
+      "rival_id": "R19",
+      "name": "Thessaly Quill",
+      "emblem": "Broken Crown",
+      "doctrine": "Cautious Veteran",
+      "renown": 4760,
+      "tagline": "Retreat is a tactic. I have retired whole squads upward."
+    },
+    {
+      "rival_id": "R20",
+      "name": "Sable Rook",
+      "emblem": "Iron Lattice",
+      "doctrine": "Tactician",
+      "renown": 4980,
+      "tagline": "One flare at the right second outbids an army."
+    },
+    {
+      "rival_id": "R21",
+      "name": "Dovrin Ash",
+      "emblem": "Ashen Wing",
+      "doctrine": "1★ Purist",
+      "renown": 5120,
+      "tagline": "I have never rolled a banner, and I have never needed to."
+    },
+    {
+      "rival_id": "R22",
+      "name": "Auberon Tessik",
+      "emblem": "Broken Crown",
+      "doctrine": "P2W Tyrant",
+      "renown": 5240,
+      "tagline": "The leaderboard is a receipt, and mine is the longest."
+    },
+    {
+      "rival_id": "R23",
+      "name": "Ulm Greth",
+      "emblem": "Twin Comet",
+      "doctrine": "Synthesis Grinder",
+      "renown": 5350,
+      "tagline": "The crucible does not mourn what it consumes."
+    },
+    {
+      "rival_id": "R24",
+      "name": "Orm Vantle",
+      "emblem": "Crimson Gate",
+      "doctrine": "Whale Synthesis Abuser",
+      "renown": 5390,
+      "tagline": "I do not raise heroes. I feed them, and something greater walks out."
+    }
+  ]
+}
