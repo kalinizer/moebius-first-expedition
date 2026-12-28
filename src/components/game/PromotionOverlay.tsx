@@ -5,7 +5,8 @@ import { useGame } from "@/game/store";
 
 export function PromotionOverlay() {
   const overlay = useGame((state) => state.overlay);
-  const heroes = useGame((state) => state.heroes.filter((hero) => hero.alive));
+  const allHeroes = useGame((state) => state.heroes);
+  const heroes = allHeroes.filter((hero) => hero.alive);
   const promo = useGame((state) => state.promo);
   const stones = useGame((state) => state.stones);
   const startPromotion = useGame((state) => state.startPromotion);

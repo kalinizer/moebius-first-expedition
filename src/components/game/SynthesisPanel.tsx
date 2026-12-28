@@ -3,7 +3,8 @@ import { useGame } from "@/game/store";
 
 export function SynthesisPanel() {
   const overlay = useGame((state) => state.overlay);
-  const heroes = useGame((state) => state.heroes.filter((hero) => hero.alive));
+  const allHeroes = useGame((state) => state.heroes);
+  const heroes = allHeroes.filter((hero) => hero.alive);
   const hostId = useGame((state) => state.synthHostId);
   const fodder = useGame((state) => state.synthFodderIds);
   const setSynthHost = useGame((state) => state.setSynthHost);

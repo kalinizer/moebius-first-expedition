@@ -3,7 +3,8 @@ import { useGame } from "@/game/store";
 
 export function RelationsPanel() {
   const overlay = useGame((state) => state.overlay);
-  const heroes = useGame((state) => state.heroes.filter((hero) => hero.alive));
+  const allHeroes = useGame((state) => state.heroes);
+  const heroes = allHeroes.filter((hero) => hero.alive);
   const relations = useGame((state) => state.relations);
   const comfort = useGame((state) => state.comfort);
   const sealPact = useGame((state) => state.sealPact);

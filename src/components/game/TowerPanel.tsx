@@ -10,7 +10,8 @@ export function TowerPanel() {
   const difficulty = useGame((state) => state.difficulty);
   const floor = useGame((state) => state.selectedFloor);
   const highest = useGame((state) => state.highestFloor);
-  const heroes = useGame((state) => state.heroes.filter((hero) => hero.alive));
+  const allHeroes = useGame((state) => state.heroes);
+  const heroes = allHeroes.filter((hero) => hero.alive);
   const party = useGame((state) => state.party);
   const bag = useGame((state) => state.bag);
   const facilities = useGame((state) => state.facilities);
