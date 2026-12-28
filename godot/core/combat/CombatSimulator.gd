@@ -215,11 +215,14 @@ func start_battle(p_blueprint: FloorBlueprint, squad: Array[HeroData], citadel: 
 	citadel.current_expedition_is_boss = p_blueprint.is_boss_floor or mission_mode == "Boss"
 
 	# Heroes (index order == squad order; hero index is used for injury rolls).
+	var broken_weapons: Array[String] = []
 	for i in range(living.size()):
 		var hero: HeroData = living[i]
 		_hero_map[hero.hero_id] = hero
 		var unit: Dictionary = _build_hero_unit(hero, i)
 		units.append(unit)
+		if hero.equipped_weapon_durability <= 0.0:
+			broken_weapons.append(hero.hero_name)
 
 	# Enemies expanded from grouped squad definitions.
 	var enemy_defs: Array[Dictionary] = []
@@ -268,6 +271,9 @@ func start_battle(p_blueprint: FloorBlueprint, squad: Array[HeroData], citadel: 
 	if boss_name != "":
 		_append_log("%s blocks the way." % boss_name)
 	_add_timeline("Floor %d — %s (%s)." % [floor_number, floor_title, mission_mode], "info")
+	for broken_name in broken_weapons:
+		_append_log("%s's weapon is broken — fighting improvised at 60%% attack." % broken_name)
+		_add_timeline("%s's weapon is broken; fighting improvised." % broken_name, "bad")
 	EventBus.state_changed.emit()
 	return {"ok": true, "reason": ""}
 
@@ -1782,6 +1788,8 @@ func get_debrief() -> Dictionary:
 
 
 func reset() -> void:
+	if _citadel != null:
+		_citadel.current_expedition_is_boss = false
 	active = false
 	status = "idle"
 	blueprint = null
